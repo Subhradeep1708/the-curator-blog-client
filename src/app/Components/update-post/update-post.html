@@ -1,0 +1,13 @@
+<p-dialog header="Edit Post" [(visible)]="visible" [modal]="true" [style]="{ width: '30rem' }">
+
+    <form [formGroup]="form" class="space-y-4">
+
+        <input pInputText formControlName="title" placeholder="Title" class="w-full" />
+
+        <textarea pInputText formControlName="content" placeholder="Content" class="w-full h-32"></textarea>
+
+        <button pButton label="Update" (click)="submit()" class="w-full"></button>
+
+    </form>
+
+</p-dialog>

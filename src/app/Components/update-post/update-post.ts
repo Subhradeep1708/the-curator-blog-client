@@ -1,0 +1,84 @@
+import { Component } from '@angular/core';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { PostService } from '../../Services/post.service';
+import { Dialog, DialogModule } from 'primeng/dialog';
+import { ButtonModule } from 'primeng/button';
+import { InputTextModule } from 'primeng/inputtext';
+
+@Component({
+  selector: 'app-update-post',
+  imports: [Dialog, ReactiveFormsModule, DialogModule, InputTextModule, ButtonModule],
+  templateUrl: './update-post.html',
+  styleUrl: './update-post.css',
+})
+export class UpdatePost {
+  visible = false;
+  form: FormGroup;
+
+  postId: string | null = null;
+
+  constructor(
+    private fb: FormBuilder,
+    private postService: PostService,
+  ) {
+    this.form = this.fb.group({
+      title: ['', Validators.required],
+      content: ['', Validators.required],
+    });
+  }
+
+  open(id: string) {
+    this.visible = true;
+    this.postId = id;
+
+    this.postService.getPostByid(id).subscribe({
+      next: (res) => {
+        const post = res.payload;
+        console.log(post);
+
+        this.form.patchValue({
+          title: post.title,
+          content: post.content,
+        });
+      },
+      error: (err) => console.error(err),
+    });
+  }
+
+  // UPDATE
+  submit() {
+    if (this.form.invalid || !this.postId) return;
+
+    const userData = localStorage.getItem('user');
+
+    if (!userData) {
+      alert('User not found');
+      return;
+    }
+
+    const user = JSON.parse(userData);
+    console.log(user);
+
+    const payload = {
+      id: this.postId,
+      title: this.form.value.title,
+      content: this.form.value.content,
+      userId: user.id,
+    };
+
+    // const payload = {
+    //   id: this.postId,
+    //   ...this.form.value,
+    // };
+
+    this.postService.updatePost(payload).subscribe({
+      next: () => {
+        alert('Post updated!');
+        this.visible = false;
+        this.form.reset();
+        window.location.reload(); // simple for now
+      },
+      error: () => alert('Update failed'),
+    });
+  }
+}

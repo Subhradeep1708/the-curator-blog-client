@@ -1,0 +1,24 @@
+<app-navbar></app-navbar>
+<div class="h-24"></div>
+
+<!-- <app-user-modal></app-user-modal> -->
+<div class="px-5">
+
+    <app-main-layout></app-main-layout>
+</div>
+<app-footer></app-footer>
+
+
+@if (user) {
+<div class="fixed bottom-6 right-6 z-50">
+
+    <app-create-post #createPost></app-create-post>
+
+    <button (click)="createPost.open()"
+        class="bg-[#765941] text-white px-4 py-3 rounded-full shadow-lg hover:bg-[#5a4430] transition">
+        <i class="pi pi-plus text-lg"></i>
+    </button>
+
+
+</div>
+}

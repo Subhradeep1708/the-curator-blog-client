@@ -1,0 +1,47 @@
+<header class="fixed top-0 w-full z-50 bg-[#fbf9f8]/80 backdrop-blur-xl shadow-md">
+    <div class="flex justify-between items-center px-6 md:px-12 py-4 max-w-screen-2xl mx-auto">
+
+        <!-- Left -->
+        <div class="flex items-center gap-8">
+            <h1 class="text-2xl md:text-3xl font-serif italic">The Curator</h1>
+
+            <nav class="hidden md:flex gap-6 text-sm text-gray-600 cursor-pointer">
+                <a class="font-semibold border-b border-[#765941]">Blogs</a>
+                <a class="hover:text-black border-[#765941]">Journals</a>
+                <a class="hover:text-black">Archives</a>
+                <a class="hover:text-black">Essays</a>
+            </nav>
+        </div>
+
+        <!-- Right -->
+        <div class="flex items-center gap-4">
+
+            <!-- Search -->
+            <span class="hidden lg:block">
+                <!-- <input pInputText placeholder="Search"  /> -->
+                <p-floatlabel variant="on">
+                    <input pInputText id="over_label" autocomplete="off" />
+                    <label for="over_label">Search</label>
+                </p-floatlabel>
+            </span>
+
+
+           
+
+            @if (!user) {
+
+            <a class="p-button-text text-xs" href="/">Sign In</a>
+
+            <a class="bg-[#5F5E5E] text-white px-2 py-1 rounded-md" href="/signup">
+                Register
+            </a>
+
+            } @else {
+
+            <app-user-modal [user]="user"></app-user-modal>
+
+            }
+
+        </div>
+    </div>
+</header>
