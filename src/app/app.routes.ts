@@ -2,9 +2,25 @@ import { Routes } from '@angular/router';
 import { Login } from './Pages/auth/login/login';
 import { SignUp } from './Pages/auth/sign-up/sign-up';
 import { Dashboard } from './Pages/dashboard/dashboard';
+import { UserList } from './Pages/user-list/user-list';
+import { MainLayout } from './Layouts/main-layout/main-layout';
+import { AuthLayout } from './Layouts/auth-layout/auth-layout';
 
 export const routes: Routes = [
-  { path: '', component: Login },
-  { path: 'signup', component: SignUp },
-  { path: 'dashboard', component: Dashboard },
+  {
+    path: '',
+    component: AuthLayout,
+    children: [
+      { path: '', component: Login },
+      { path: 'signup', component: SignUp },
+    ],
+  },
+  {
+    path: '',
+    component: MainLayout,
+    children: [
+      { path: 'dashboard', component: Dashboard },
+      { path: 'users', component: UserList },
+    ],
+  },
 ];

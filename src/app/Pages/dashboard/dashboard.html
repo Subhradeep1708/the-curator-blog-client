@@ -1,13 +1,60 @@
-<app-navbar></app-navbar>
+<!-- <app-navbar></app-navbar> -->
 <div class="h-24"></div>
 
 <!-- <app-user-modal></app-user-modal> -->
 <div class="px-5">
+    <!-- <app-dashboard-layout></app-dashboard-layout> -->
+    <main class="px-6 max-w-7xl mx-auto">
+        <h1 class="text-2xl md:text-5xl font-serif italic">Blogs</h1>
 
-    <app-main-layout></app-main-layout>
+
+        <app-update-post #updatePost></app-update-post>
+        <app-delete-post #deletePost></app-delete-post>
+
+        @if (posts.length === 0) {
+        <p class="mt-6 text-gray-500">Loading...</p>
+        } @else {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10">
+
+
+            @for (post of posts; track post.id) {
+            <app-blog-card [post]="post" (edit)="updatePost.open($event)"
+                (delete)="deletePost.open($event)"></app-blog-card>
+            }
+        </div>
+        }
+        <div class="card flex justify-center mt-6">
+            <p-paginator (onPageChange)="onPageChange($event)" [first]="first" [rows]="rows" [totalRecords]="totalCount"
+                [rowsPerPageOptions]="[5, 10, 20, 30]" />
+        </div>
+    </main>
 </div>
-<app-footer></app-footer>
+<!-- <app-footer></app-footer> -->
 
+<!-- Mobile Bottom Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center py-3 bg-white border-t shadow-md">
+
+    <div class="flex flex-col items-center text-[#765941]">
+        <i class="pi pi-book"></i>
+        <span class="text-xs mt-1">Discover</span>
+    </div>
+
+    <div class="flex flex-col items-center text-gray-500">
+        <i class="pi pi-search"></i>
+        <span class="text-xs mt-1">Search</span>
+    </div>
+
+    <div class="flex flex-col items-center text-gray-500">
+        <i class="pi pi-bookmark"></i>
+        <span class="text-xs mt-1">Saved</span>
+    </div>
+
+    <div class="flex flex-col items-center text-gray-500">
+        <i class="pi pi-user"></i>
+        <span class="text-xs mt-1">Profile</span>
+    </div>
+
+</nav>
 
 @if (user) {
 <div class="fixed bottom-6 right-6 z-50">
