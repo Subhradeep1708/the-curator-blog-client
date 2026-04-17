@@ -7,15 +7,13 @@
             </div>
             <div class="">
                 @if (isOwner) {
-                <button
-                (click)="deletePost()"
-                class="text-xs text-red-500 hover:bg-gray-500/20 h-8 w-8 cursor-pointer rounded-xl">
+                <button (click)="deletePost()"
+                    class="text-xs text-red-500 hover:bg-gray-500/20 h-8 w-8 cursor-pointer rounded-xl">
                     <i class="pi pi-trash" style="font-size: 1rem">
                     </i>
                 </button>
-                <button
-                (click)="editPost()"
-                class="text-xs text-gray-500 hover:bg-gray-500/20 h-8 w-8 cursor-pointer rounded-xl">
+                <button (click)="editPost()"
+                    class="text-xs text-gray-500 hover:bg-gray-500/20 h-8 w-8 cursor-pointer rounded-xl">
                     <i class="pi pi-pencil" style="font-size: 1rem">
                     </i>
                 </button>
@@ -32,6 +30,6 @@
         <p class="text-sm text-gray-700">
             Created by <span class="font-semibold">{{ post.userName }}</span>
         </p>
-        <p class="text-xs text-gray-400">{{ post.createdAt }}</p>
+        <p class="text-xs text-gray-400">{{ post.createdAt | date: 'medium' }}</p>
     </div>
 </div>

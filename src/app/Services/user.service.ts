@@ -11,6 +11,6 @@ export class UserService {
   constructor(private http: HttpClient) {}
 
   getAllUsers() {
-    return this.http.get<any[]>(`${this.apiUrl}/getAllUsers`);
+    return this.http.get(`${this.apiUrl}/getAllUsers`);
   }
 }

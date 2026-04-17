@@ -2,13 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { InputTextModule } from 'primeng/inputtext';
 import { UserModal } from '../user-modal/user-modal';
-import { AuthService } from '../../Services/auth.service';
-import { Router } from '@angular/router';
-import { CreatePost } from "../create-post/create-post";
+
 
 @Component({
   selector: 'app-navbar',
-  imports: [InputTextModule, FloatLabelModule, UserModal, CreatePost],
+  imports: [InputTextModule, FloatLabelModule, UserModal],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
