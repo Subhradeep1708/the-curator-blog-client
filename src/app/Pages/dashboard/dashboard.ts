@@ -3,14 +3,14 @@ import { CreatePost } from '../../Components/create-post/create-post';
 import { PostService } from '../../Services/post.service';
 import { Post } from '../../Models/PostInterface';
 import { PaginatorModule, PaginatorState } from 'primeng/paginator';
-import { UpdatePost } from "../../Components/update-post/update-post";
-import { DeletePost } from "../../Components/delete-post/delete-post";
+import { UpdatePost } from '../../Components/update-post/update-post';
+import { DeletePost } from '../../Components/delete-post/delete-post';
 import { CommonModule } from '@angular/common';
 import { BlogCard } from '../../Components/blog-card/blog-card';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [CommonModule, BlogCard, PaginatorModule, UpdatePost, DeletePost,CreatePost],
+  imports: [CommonModule, BlogCard, PaginatorModule, UpdatePost, DeletePost, CreatePost],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
@@ -39,13 +39,13 @@ export class Dashboard {
 
   ngOnInit() {
     this.fetchPosts();
-    console.log(this.posts);
+    // console.log(this.posts);
   }
 
   fetchPosts() {
     this.postService.getPosts(this.pageNumber, this.pageSize).subscribe({
       next: (res) => {
-        console.log('API RESPONSE:', res.payload.data);
+        // console.log('API RESPONSE:', res.payload.data);
 
         this.posts = [...res.payload.data];
         this.totalCount = res.payload.totalCount;

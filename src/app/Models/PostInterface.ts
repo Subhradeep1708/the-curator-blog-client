@@ -18,21 +18,27 @@ export interface Post {
   createdAt: string;
 }
 
-export interface PaginatedPayload {
+export interface PaginatedPayload<T> {
   totalCount: number;
   pageNumber: number;
   pageSize: number;
-  data: Post[];
+  data: T[];
 }
 
-export interface ApiResponse {
-  payload: PaginatedPayload;
-  message: string;
-  statusCode: number;
-}
+// export interface ApiResponse {
+//   payload: PaginatedPayload;
+//   message: string;
+//   statusCode: number;
+// }
 
-export interface SinglePostResponse {
-  payload: Post;
+// export interface SinglePostResponse {
+//   payload: Post;
+//   message: string;
+//   statusCode: number;
+// }
+
+export interface ApiResponse<T> {
+  payload: T;
   message: string;
   statusCode: number;
 }

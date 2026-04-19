@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { ApiResponse, SinglePostResponse } from '../Models/PostInterface';
+import { ApiResponse, PaginatedPayload, Post } from '../Models/PostInterface';
 
 @Injectable({
   providedIn: 'root',
@@ -10,7 +10,7 @@ export class PostService {
   constructor(private http: HttpClient) {}
 
   getPosts(pageNumber: number, pageSize: number) {
-    return this.http.get<ApiResponse>(`${this.apiUrl}/getPostPaginated`, {
+    return this.http.get<ApiResponse<PaginatedPayload<Post>>>(`${this.apiUrl}/getPostPaginated`, {
       params: {
         PageNumber: pageNumber,
         PageSize: pageSize,
@@ -23,8 +23,13 @@ export class PostService {
   }
 
   getPostByid(id: any) {
-    return this.http.get<SinglePostResponse>(`${this.apiUrl}/getAPost/${id}`);
+    return this.http.get<ApiResponse<Post>>(`${this.apiUrl}/getAPost/${id}`);
   }
+
+  getAllPostsByUserId(id: string) {
+    return this.http.get<ApiResponse<Post[]>>(`${this.apiUrl}/getAllPostByUserId/${id}`);
+  }
+
   updatePost(data: any) {
     return this.http.put(`${this.apiUrl}/updatePost`, data);
   }

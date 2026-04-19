@@ -11,7 +11,7 @@
         <app-update-post #updatePost></app-update-post>
         <app-delete-post #deletePost></app-delete-post>
 
-        @if (posts.length === 0) {
+        @if (posts?.length === 0) {
         <p class="mt-6 text-gray-500">Loading...</p>
         } @else {
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10">
