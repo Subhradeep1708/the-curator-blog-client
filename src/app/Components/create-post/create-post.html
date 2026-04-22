@@ -7,8 +7,13 @@
         <textarea pInputText formControlName="content" placeholder="Write your thoughts..."
             class="w-full h-32"></textarea>
         <div class="card flex justify-center">
-            <p-select [options]="cities" [(ngModel)]="selectedCity" optionLabel="name" placeholder="Select a City"
-                class="w-full md:w-56" />
+            <p-select 
+            formControlName="category" 
+            [options]="categories" 
+            optionValue="value" 
+            optionLabel="name" 
+            placeholder="Select a Category"
+            class="w-full md:w-56" />
         </div>
 
         <button pButton label="Create" (click)="submit()" class="w-full"></button>

@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FloatLabelModule } from 'primeng/floatlabel';
 import { InputTextModule } from 'primeng/inputtext';
 import { UserModal } from '../user-modal/user-modal';
 import { RouterModule } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
+import { AuthService } from '../../Services/auth.service';
 
 @Component({
   selector: 'app-navbar',
@@ -13,18 +14,15 @@ import { jwtDecode } from 'jwt-decode';
 })
 export class Navbar implements OnInit {
   user: any = null;
+  authService = inject(AuthService);
   ngOnInit(): void {
-    // const data = localStorage.getItem('user');
-    const token = localStorage.getItem('AccessToken');
+    this.authService.user$.subscribe((user) => {
+      this.user = user;
+      console.log(this.user);
+    });
+  }
 
-    if (token) {
-      const decoded = jwtDecode(token);
-      this.user = decoded;
-      // console.log(decoded);
-    }
-
-    // if (data) {
-    //   this.user = JSON.parse(data);
-    // }
+  logout() {
+    this.authService.logout();
   }
 }

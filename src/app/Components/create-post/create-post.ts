@@ -12,10 +12,11 @@ import { InputTextModule } from 'primeng/inputtext';
 import { DialogModule } from 'primeng/dialog';
 import { AutoCompleteModule } from 'primeng/autocomplete';
 import { SelectModule } from 'primeng/select';
+import { AuthService } from '../../Services/auth.service';
 
-interface City {
+interface Category {
   name: string;
-  code: string;
+  value: string;
 }
 
 @Component({
@@ -39,10 +40,12 @@ export class CreatePost {
   constructor(
     private fb: FormBuilder,
     private postService: PostService,
+    private authService: AuthService,
   ) {
     this.form = this.fb.group({
       title: ['', Validators.required],
       content: ['', Validators.required],
+      category: ['', Validators.required],
     });
   }
 
@@ -53,12 +56,17 @@ export class CreatePost {
   submit() {
     if (this.form.invalid) return;
 
-    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    const userId = this.authService.getUserId();
+    // console.log('UserId:', userId);
+
+    // const user = JSON.parse(localStorage.getItem('user') || '{}');
 
     const payload = {
       ...this.form.value,
-      userId: user.id,
+      userId: userId,
     };
+
+    console.log('payload', payload);
 
     this.postService.createPost(payload).subscribe({
       next: () => {
@@ -66,21 +74,25 @@ export class CreatePost {
         this.visible = false;
         this.form.reset();
       },
-      error: () => alert('Failed to create post'),
+      error: (err) => {
+        console.error(err);
+        console.log(err.error);
+        alert(err.error?.message || 'Failed to create post');
+      },
     });
   }
 
   //  dropdown
-  cities: City[] = [];
-  selectedCity: City | undefined;
+  categories: Category[] = [];
+  selectedCategory: Category | undefined;
 
   ngOnInit() {
-    this.cities = [
-      { name: 'New York', code: 'NY' },
-      { name: 'Rome', code: 'RM' },
-      { name: 'London', code: 'LDN' },
-      { name: 'Istanbul', code: 'IST' },
-      { name: 'Paris', code: 'PRS' },
+    this.categories = [
+      { name: 'Technology', value: 'Tech' },
+      { name: 'Business', value: 'Business' },
+      { name: 'Innovation', value: 'Innovation' },
+      { name: 'Health', value: 'Health' },
+      { name: 'Education', value: 'Education' },
     ];
   }
 }

@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
 import { Post } from '../../Models/PostInterface';
-import { UpdatePost } from "../update-post/update-post";
+import { AuthService } from '../../Services/auth.service';
 
 export interface Blog {
   tag: string;
@@ -18,6 +18,8 @@ export interface Blog {
   styleUrl: './blog-card.css',
 })
 export class BlogCard implements OnInit {
+  authService = inject(AuthService);
+
   @Input({ required: true }) post!: Post;
   @Output() edit = new EventEmitter<string>();
   @Output() delete = new EventEmitter<string>();
@@ -33,8 +35,9 @@ export class BlogCard implements OnInit {
   isOwner = false;
 
   ngOnInit() {
-    const user = JSON.parse(localStorage.getItem('user') || '{}');
-    this.isOwner = user?.id === this.post.userId;
+    // const user = JSON.parse(localStorage.getItem('user') || '{}');
+    const userId = this.authService.getUserId();
+    this.isOwner = userId === this.post.userId;
     // console.log('User :', user);
     // console.log('Post:', this.post);
 

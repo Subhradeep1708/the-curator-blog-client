@@ -7,6 +7,7 @@ import { UpdatePost } from '../../Components/update-post/update-post';
 import { DeletePost } from '../../Components/delete-post/delete-post';
 import { CommonModule } from '@angular/common';
 import { BlogCard } from '../../Components/blog-card/blog-card';
+import { AuthService } from '../../Services/auth.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -15,7 +16,8 @@ import { BlogCard } from '../../Components/blog-card/blog-card';
   styleUrl: './dashboard.css',
 })
 export class Dashboard {
-  user = localStorage.getItem('user');
+  private authService = inject(AuthService);
+  user = this.authService.getCurrentUser();
 
   private postService = inject(PostService);
   private cdr = inject(ChangeDetectorRef);

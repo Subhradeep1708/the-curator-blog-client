@@ -16,7 +16,8 @@ import { Router } from '@angular/router';
 export class UserModal {
   @Input() user: any;
 
-  
+  // authService = inject(AuthService);
+
   constructor(
     private auth: AuthService,
     private router: Router,

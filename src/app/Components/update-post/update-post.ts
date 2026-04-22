@@ -4,6 +4,7 @@ import { PostService } from '../../Services/post.service';
 import { Dialog, DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
+import { AuthService } from '../../Services/auth.service';
 
 @Component({
   selector: 'app-update-post',
@@ -20,6 +21,8 @@ export class UpdatePost {
   constructor(
     private fb: FormBuilder,
     private postService: PostService,
+    private authService: AuthService,
+
   ) {
     this.form = this.fb.group({
       title: ['', Validators.required],
@@ -49,27 +52,23 @@ export class UpdatePost {
   submit() {
     if (this.form.invalid || !this.postId) return;
 
-    const userData = localStorage.getItem('user');
+    const user = this.authService.getCurrentUser()
 
-    if (!userData) {
+    if (!user) {
       alert('User not found');
       return;
     }
 
-    const user = JSON.parse(userData);
-    console.log(user);
+    // const user = JSON.parse(userData);
+    // console.log(user); 
 
     const payload = {
       id: this.postId,
       title: this.form.value.title,
       content: this.form.value.content,
-      userId: user.id,
+      userId: user.userId,
     };
 
-    // const payload = {
-    //   id: this.postId,
-    //   ...this.form.value,
-    // };
 
     this.postService.updatePost(payload).subscribe({
       next: () => {

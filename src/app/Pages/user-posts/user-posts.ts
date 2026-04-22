@@ -4,6 +4,7 @@ import { Post } from '../../Models/PostInterface';
 import { BlogCard } from '../../Components/blog-card/blog-card';
 import { UpdatePost } from '../../Components/update-post/update-post';
 import { DeletePost } from '../../Components/delete-post/delete-post';
+import { AuthService } from '../../Services/auth.service';
 
 @Component({
   selector: 'app-user-posts',
@@ -13,14 +14,18 @@ import { DeletePost } from '../../Components/delete-post/delete-post';
 })
 export class UserPosts implements OnInit {
   allPosts: Post[] = [];
-  user: any = null;
+  // user: any = null;
   cdr = inject(ChangeDetectorRef);
   postService = inject(PostService);
+  authService = inject(AuthService);
+
+  user: any = this.authService.getCurrentUser();
+  userId: any = this.authService.getUserId();
 
   ngOnInit(): void {
-    // console.log(this.user.id);
-    const storedUser = localStorage.getItem('user');
-    this.user = storedUser ? JSON.parse(storedUser) : null;
+    console.log(this.user);
+    console.log(this.userId);
+
     if (!this.user) {
       return;
     }
@@ -28,7 +33,7 @@ export class UserPosts implements OnInit {
   }
 
   fetchAllPost() {
-    this.postService.getAllPostsByUserId(this.user.id).subscribe({
+    this.postService.getAllPostsByUserId(this.userId).subscribe({
       next: (res) => {
         // console.log(res);
 

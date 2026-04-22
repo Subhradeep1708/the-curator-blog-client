@@ -6,7 +6,7 @@ import { catchError, switchMap, throwError } from 'rxjs';
 export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const authService = inject(AuthService);
 
-  const accessToken = localStorage.getItem('AccessToken');
+  const accessToken = authService.getToken();
 
   let authReq = request;
 
@@ -20,7 +20,7 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
 
   return next(authReq).pipe(
     catchError((error: HttpErrorResponse) => {
-      if (error.status === 401) {
+      if (error.status === 401 && !request.url.includes('/refresh')) {
         return authService.refreshToken().pipe(
           switchMap((res: any) => {
             const newAccessToken = res.payload.accessToken;
@@ -29,8 +29,11 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
             console.log('Token:', accessToken);
             console.log('New ACCToken:', newAccessToken);
             console.log('New RefToken:', newRefreshToken);
-            localStorage.setItem('AccessToken', newAccessToken);
-            localStorage.setItem('RefreshToken', newRefreshToken);
+
+            authService.setTokens(newAccessToken, newRefreshToken);
+
+            // localStorage.setItem('AccessToken', newAccessToken);
+            // localStorage.setItem('RefreshToken', newRefreshToken);
 
             const newReq = request.clone({
               setHeaders: {
@@ -41,8 +44,9 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
             return next(newReq);
           }),
           catchError((refreshError) => {
-            localStorage.clear();
-            window.location.href = '/login';
+            // localStorage.clear();
+            authService.logout();
+            window.location.href = '/';
             return throwError(() => refreshError);
           }),
         );
