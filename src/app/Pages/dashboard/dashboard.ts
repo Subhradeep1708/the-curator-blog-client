@@ -22,7 +22,7 @@ export class Dashboard {
   posts!: Post[];
   totalCount = 0;
   pageNumber = 1;
-  pageSize = 4;
+  pageSize = 5;
 
   first: number = 0;
   rows: number = 5;
@@ -49,7 +49,7 @@ export class Dashboard {
 
         this.posts = [...res.payload.data];
         this.totalCount = res.payload.totalCount;
-        console.log('POSTS AFTER SET:', this.posts);
+        // console.log('POSTS AFTER SET:', this.posts);
 
         this.cdr.detectChanges();
       },

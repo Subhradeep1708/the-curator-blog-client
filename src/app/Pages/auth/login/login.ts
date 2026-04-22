@@ -35,11 +35,14 @@ export class Login {
       next: (res) => {
         console.log('Login success', res);
 
-        localStorage.setItem('user', JSON.stringify(res.payload));
-        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('AccessToken', res.payload.accessToken);
+        localStorage.setItem('RefreshToken', res.payload.refreshToken);
+        if (res.payload.accessToken) {
+          localStorage.setItem('isLoggedIn', 'true');
+        }
 
         this.router.navigate(['/dashboard']).then(() => {
-          window.location.reload(); 
+          window.location.reload();
         });
       },
       error: (err) => {

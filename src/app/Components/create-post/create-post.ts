@@ -1,13 +1,34 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { PostService } from '../../Services/post.service';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { DialogModule } from 'primeng/dialog';
+import { AutoCompleteModule } from 'primeng/autocomplete';
+import { SelectModule } from 'primeng/select';
+
+interface City {
+  name: string;
+  code: string;
+}
 
 @Component({
   selector: 'app-create-post',
-  imports: [ReactiveFormsModule, DialogModule, InputTextModule, ButtonModule],
+  imports: [
+    ReactiveFormsModule,
+    DialogModule,
+    InputTextModule,
+    ButtonModule,
+    AutoCompleteModule,
+    FormsModule,
+    SelectModule,
+  ],
   templateUrl: './create-post.html',
   styleUrl: './create-post.css',
 })
@@ -47,5 +68,19 @@ export class CreatePost {
       },
       error: () => alert('Failed to create post'),
     });
+  }
+
+  //  dropdown
+  cities: City[] = [];
+  selectedCity: City | undefined;
+
+  ngOnInit() {
+    this.cities = [
+      { name: 'New York', code: 'NY' },
+      { name: 'Rome', code: 'RM' },
+      { name: 'London', code: 'LDN' },
+      { name: 'Istanbul', code: 'IST' },
+      { name: 'Paris', code: 'PRS' },
+    ];
   }
 }

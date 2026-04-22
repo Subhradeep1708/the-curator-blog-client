@@ -5,11 +5,8 @@
 
 export interface LoginResponse {
   payload: {
-    id: string;
-    firstname: string;
-    lastname: string;
-    email: string;
-    createdAt: string;
+    accessToken: string;
+    refreshToken: string;
   };
   message: string;
   statusCode: number;
