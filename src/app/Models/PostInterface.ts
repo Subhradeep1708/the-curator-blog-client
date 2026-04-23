@@ -10,19 +10,20 @@
 // }
 
 export interface Post {
-  id: string;
-  title: string;
-  content: string;
-  userId: string;
-  userName: string;
-  createdAt: string;
+	id: string;
+	title: string;
+	content: string;
+	category: string;
+	userId: string;
+	userName: string;
+	createdAt: string;
 }
 
 export interface PaginatedPayload<T> {
-  totalCount: number;
-  pageNumber: number;
-  pageSize: number;
-  data: T[];
+	totalCount: number;
+	pageNumber: number;
+	pageSize: number;
+	data: T[];
 }
 
 // export interface ApiResponse {
@@ -38,7 +39,7 @@ export interface PaginatedPayload<T> {
 // }
 
 export interface ApiResponse<T> {
-  payload: T;
-  message: string;
-  statusCode: number;
+	payload: T;
+	message: string;
+	statusCode: number;
 }

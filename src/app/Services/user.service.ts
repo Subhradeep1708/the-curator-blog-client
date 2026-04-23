@@ -4,13 +4,13 @@ import { ApiResponse } from '../Models/PostInterface';
 import { Observable } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root',
+	providedIn: 'root',
 })
 export class UserService {
-  private apiUrl = 'http://localhost:5085/api/User';
-  constructor(private http: HttpClient) {}
+	private apiUrl = 'http://localhost:5085/api/User';
+	constructor(private http: HttpClient) {}
 
-  getAllUsers() {
-    return this.http.get(`${this.apiUrl}/getAllUsers`);
-  }
+	getAllUsers() {
+		return this.http.get(`${this.apiUrl}/getAllUsers`);
+	}
 }

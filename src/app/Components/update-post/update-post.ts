@@ -1,83 +1,97 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { PostService } from '../../Services/post.service';
 import { Dialog, DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { AuthService } from '../../Services/auth.service';
+import { Category } from '../create-post/create-post';
 
 @Component({
-  selector: 'app-update-post',
-  imports: [Dialog, ReactiveFormsModule, DialogModule, InputTextModule, ButtonModule],
-  templateUrl: './update-post.html',
-  styleUrl: './update-post.css',
+	selector: 'app-update-post',
+	imports: [Dialog, ReactiveFormsModule, DialogModule, InputTextModule, ButtonModule],
+	templateUrl: './update-post.html',
+	styleUrl: './update-post.css',
 })
-export class UpdatePost {
-  visible = false;
-  form: FormGroup;
+export class UpdatePost implements OnInit {
+	visible = false;
+	form: FormGroup;
 
-  postId: string | null = null;
+	postId: string | null = null;
 
-  constructor(
-    private fb: FormBuilder,
-    private postService: PostService,
-    private authService: AuthService,
+	constructor(
+		private fb: FormBuilder,
+		private postService: PostService,
+		private authService: AuthService,
+	) {
+		this.form = this.fb.group({
+			title: ['', Validators.required],
+			content: ['', Validators.required],
+			category: ['', Validators.required],
+		});
+	}
 
-  ) {
-    this.form = this.fb.group({
-      title: ['', Validators.required],
-      content: ['', Validators.required],
-    });
-  }
+	categories: Category[] = [];
+	selectedCategory: Category | undefined;
 
-  open(id: string) {
-    this.visible = true;
-    this.postId = id;
+	ngOnInit() {
+		this.categories = [
+			{ name: 'Technology', value: 'Tech' },
+			{ name: 'Business', value: 'Business' },
+			{ name: 'Innovation', value: 'Innovation' },
+			{ name: 'Health', value: 'Health' },
+			{ name: 'Education', value: 'Education' },
+		];
+	}
 
-    this.postService.getPostByid(id).subscribe({
-      next: (res) => {
-        const post = res.payload;
-        console.log(post);
+	open(id: string) {
+		this.visible = true;
+		this.postId = id;
 
-        this.form.patchValue({
-          title: post.title,
-          content: post.content,
-        });
-      },
-      error: (err) => console.error(err),
-    });
-  }
+		this.postService.getPostByid(id).subscribe({
+			next: (res) => {
+				const post = res.payload;
+				console.log(post);
 
-  // UPDATE
-  submit() {
-    if (this.form.invalid || !this.postId) return;
+				this.form.patchValue({
+					title: post.title,
+					content: post.content,
+				});
+			},
+			error: (err) => console.error(err),
+		});
+	}
 
-    const user = this.authService.getCurrentUser()
+	// UPDATE
+	submit() {
+		if (this.form.invalid || !this.postId) return;
 
-    if (!user) {
-      alert('User not found');
-      return;
-    }
+		const user = this.authService.getCurrentUser();
 
-    // const user = JSON.parse(userData);
-    // console.log(user); 
+		if (!user) {
+			alert('User not found');
+			return;
+		}
 
-    const payload = {
-      id: this.postId,
-      title: this.form.value.title,
-      content: this.form.value.content,
-      userId: user.userId,
-    };
+		// const user = JSON.parse(userData);
+		// console.log(user);
 
+		const payload = {
+			id: this.postId,
+			title: this.form.value.title,
+			content: this.form.value.content,
+			category: this.form.value.category,
+			userId: user.userId,
+		};
 
-    this.postService.updatePost(payload).subscribe({
-      next: () => {
-        alert('Post updated!');
-        this.visible = false;
-        this.form.reset();
-        window.location.reload(); // simple for now
-      },
-      error: () => alert('Update failed'),
-    });
-  }
+		this.postService.updatePost(payload).subscribe({
+			next: () => {
+				alert('Post updated!');
+				this.visible = false;
+				this.form.reset();
+				window.location.reload(); // simple for now
+			},
+			error: () => alert('Update failed'),
+		});
+	}
 }

@@ -1,0 +1,82 @@
+<div class="pt-32 pb-20 px-6">
+	<article class="max-w-4xl mx-auto">
+		<!-- Back Button -->
+		<div class="mb-12">
+			<button
+				(click)="goBack()"
+				class="flex items-center gap-2 text-gray-500 hover:text-gray-800/80 cursor-pointer text-sm uppercase tracking-widest"
+			>
+				<i class="pi pi-arrow-left" style="font-size: 0.8rem"></i>
+				Back to Dashboard
+			</button>
+		</div>
+
+		<!-- Header -->
+		<header class="mb-16">
+			<!-- Category -->
+			<span
+				class="px-3 py-1 rounded-full bg-gray-200 text-gray-600 text-xs uppercase tracking-widest"
+			>
+				{{ post?.category }}
+			</span>
+
+			<!-- Title -->
+			<h1 class="font-[Newsreader] text-4xl md:text-6xl leading-tight mt-6 mb-6">
+				{{ post?.title }}
+			</h1>
+
+			<!-- Meta -->
+		</header>
+
+		<!-- Content -->
+		<section class="grid grid-cols-4">
+			<div class="text-sm text-gray-500 pt-4">
+				<div class="mb-6">
+					<p class="uppercase text-xs tracking-wider">Author</p>
+					<p class="font-newsreader text-gray-800/90">{{ post?.userName }}</p>
+				</div>
+				<div class="">
+					<p class="uppercase text-xs tracking-wider">Published</p>
+					<p class="font-serif text-gray-800/90">
+						{{ post.createdAt | date: 'mediumDate' }}
+					</p>
+				</div>
+			</div>
+			<div class="col-span-3">
+				<p
+					class="dropcap text-lg md:text-md font-[NewsReader] leading-8 text-gray-700 whitespace-pre-line"
+				>
+					{{ post?.content }}
+				</p>
+			</div>
+		</section>
+
+		<!-- Footer -->
+		<footer class="mt-16 pt-6 border-t border-gray-500/20 flex justify-between items-center">
+			<div class="text-sm text-gray-500">
+				Written by <span class="font-semibold text-gray-800">{{ post?.userName }}</span>
+			</div>
+
+			<div class="flex gap-6">
+				<button class="text-gray-500 hover:text-black hover:cursor-pointer">
+					<i class="pi pi-share-alt"></i>
+				</button>
+				@if (!isSaved) {
+					<button
+						(click)="toggleSave()"
+						class="text-gray-500 hover:text-black hover:cursor-pointer"
+					>
+						<i class="pi pi-bookmark"></i>
+					</button>
+				} @else {
+					<button
+						(click)="toggleSave()"
+						class="text-gray-500 hover:text-black hover:cursor-pointer"
+					>
+						<i class="pi pi-bookmark-fill"></i>
+					</button>
+				}
+			</div>
+		</footer>
+	</article>
+</div>

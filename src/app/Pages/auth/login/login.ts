@@ -6,43 +6,43 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../../Services/auth.service';
 
 @Component({
-  selector: 'app-login',
-  imports: [ReactiveFormsModule, InputTextModule, ButtonModule],
-  templateUrl: './login.html',
-  styleUrl: './login.css',
+	selector: 'app-login',
+	imports: [ReactiveFormsModule, InputTextModule, ButtonModule],
+	templateUrl: './login.html',
+	styleUrl: './login.css',
 })
 export class Login {
-  form: FormGroup;
+	form: FormGroup;
 
-  constructor(
-    private fb: FormBuilder,
-    private authService: AuthService,
-    private router: Router,
-  ) {
-    this.form = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required]],
-    });
-  }
+	constructor(
+		private fb: FormBuilder,
+		private authService: AuthService,
+		private router: Router,
+	) {
+		this.form = this.fb.group({
+			email: ['', [Validators.required, Validators.email]],
+			password: ['', [Validators.required]],
+		});
+	}
 
-  onSubmit() {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      return;
-    }
+	onSubmit() {
+		if (this.form.invalid) {
+			this.form.markAllAsTouched();
+			return;
+		}
 
-    this.authService.login(this.form.value).subscribe({
-      next: (res) => {
-        console.log('Login success', res);
+		this.authService.login(this.form.value).subscribe({
+			next: (res) => {
+				console.log('Login success', res);
 
-        this.router.navigate(['/dashboard']).then(() => {
-          window.location.reload();
-        });
-      },
-      error: (err) => {
-        console.error('Login failed', err);
-        alert('Invalid credentials');
-      },
-    });
-  }
+				this.router.navigate(['/dashboard']).then(() => {
+					window.location.reload();
+				});
+			},
+			error: (err) => {
+				console.error('Login failed', err);
+				alert('Invalid credentials');
+			},
+		});
+	}
 }

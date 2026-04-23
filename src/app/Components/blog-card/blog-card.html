@@ -1,4 +1,4 @@
-<div class="flex flex-col justify-between h-75 p-6 bg-[#F5F3F3] rounded-xl hover:shadow-md transition">
+<!-- <div class="flex flex-col justify-between h-75 p-6 bg-[#F5F3F3] rounded-xl hover:shadow-md transition">
 
     <div>
         <div class=" flex justify-between items-center text-xs uppercase tracking-widest text-gray-400 mb-4 ">
@@ -31,5 +31,72 @@
             Created by <span class="font-semibold">{{ post.userName }}</span>
         </p>
         <p class="text-xs text-gray-400">{{ post.createdAt | date: 'medium' }}</p>
+        {{post.category}}
     </div>
-</div>
+</div> -->
+
+<article
+	class="group cursor-pointer flex flex-col justify-between p-8 min-h-80 bg-surface-container-low transition-all duration-500 hover:bg-surface-container-high bg-[#F5F3F3] rounded-xl hover:shadow-md"
+>
+	<div class="flex-1">
+		<!-- Top Row -->
+		<div class="flex justify-between items-start mb-6">
+			<!-- Category -->
+			<span
+				class="bg-gray-200 text-gray-600 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest"
+			>
+				{{ post.category }}
+			</span>
+
+			<!-- Actions -->
+			@if (isOwner) {
+				<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition">
+					<button
+						(click)="editPost()"
+						class="text-gray-500 hover:bg-gray-200/50 h-8 w-8 rounded-lg"
+					>
+						<i class="pi pi-pencil"></i>
+					</button>
+
+					<button
+						(click)="deletePost()"
+						class="text-red-500 hover:bg-red-100/50 h-8 w-8 rounded-lg"
+					>
+						<i class="pi pi-trash"></i>
+					</button>
+				</div>
+			}
+		</div>
+
+		<div class="" (click)="goToPostPage()">
+			<!-- Title -->
+			<h2
+				class="text-2xl font-serif leading-snug text-gray-800 group-hover:text-gray-600 transition-colors line-clamp-2"
+			>
+				{{ post.title }}
+			</h2>
+
+			<!-- Content Preview -->
+			<p class="text-sm text-gray-500 mt-3 line-clamp-3 opacity-80">
+				{{ post.content }}
+			</p>
+		</div>
+	</div>
+
+	<!-- Footer -->
+	<div class="mt-8 flex items-end justify-between border-t pt-4 text-xs text-gray-400">
+		<div class="flex flex-col">
+			<span class="uppercase tracking-wider text-[10px]">Created by</span>
+			<span class="text-sm font-serif italic text-gray-700">
+				{{ post.userName }}
+			</span>
+		</div>
+
+		<div class="flex flex-col text-right">
+			<span class="uppercase tracking-wider text-[10px]">Created at</span>
+			<span class="text-sm font-serif italic text-gray-700">
+				{{ post.createdAt | date: 'mediumDate' }}
+			</span>
+		</div>
+	</div>
+</article>

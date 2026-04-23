@@ -1,55 +1,59 @@
 <header class="fixed top-0 w-full z-50 bg-[#fbf9f8]/80 backdrop-blur-xl shadow-md">
-    <div class="flex justify-between items-center px-6 md:px-12 py-4 max-w-screen-2xl mx-auto">
+	<div class="flex justify-between items-center px-6 md:px-12 py-4 max-w-screen-2xl mx-auto">
+		<!-- Left -->
+		<div class="flex items-center gap-10">
+			<h1 class="text-2xl md:text-3xl font-serif italic">
+				<a href="/dashboard"> The Curator </a>
+			</h1>
 
-        <!-- Left -->
-        <div class="flex items-center gap-10">
-            <h1 class="text-2xl md:text-3xl font-serif italic">
-                <a href="/dashboard">
+			<nav
+				class="hidden md:flex gap-6 text-md items-center ml-6 text-gray-600 cursor-pointer font-[Newsreader]"
+			>
+				<a
+					routerLink="/dashboard"
+					routerLinkActive="font-semibold border-b-2 border-[#765941]"
+					class="hover:text-black"
+					>Blogs</a
+				>
+				<a
+					routerLink="/users"
+					routerLinkActive="font-semibold border-b-2 border-[#765941]"
+					class="hover:text-black"
+					>Directory</a
+				>
+				<a
+					routerLink="/user-posts"
+					routerLinkActive="font-semibold border-b-2 border-[#765941]"
+					class="hover:text-black"
+					>My Posts</a
+				>
+				<!-- <a routerLinkActive="font-semibold border-b-2 border-[#765941]" class="hover:text-black">Essays</a> -->
+			</nav>
+		</div>
 
-                    The Curator
-                </a>
-            </h1>
+		<!-- Right -->
+		<div class="flex items-center gap-8">
+			<!-- Search -->
+			<span class="hidden lg:block">
+				<!-- <input pInputText placeholder="Search"  /> -->
+				<p-floatlabel variant="on">
+					<input pInputText id="over_label" autocomplete="off" />
+					<label for="over_label">Search</label>
+				</p-floatlabel>
+			</span>
 
-            <nav class="hidden md:flex gap-6 text-md items-center ml-6 text-gray-600 cursor-pointer font-[Newsreader]">
-                <a routerLink="/dashboard" routerLinkActive="font-semibold border-b-2 border-[#765941]"
-                    class="hover:text-black">Blogs</a>
-                <a routerLink="/users" routerLinkActive="font-semibold border-b-2 border-[#765941]"
-                    class="hover:text-black">Directory</a>
-                <a routerLink="/user-posts" routerLinkActive="font-semibold border-b-2 border-[#765941]"
-                    class="hover:text-black">My Posts</a>
-                <!-- <a routerLinkActive="font-semibold border-b-2 border-[#765941]" class="hover:text-black">Essays</a> -->
-            </nav>
-        </div>
+			@if (!user) {
+				<a class="p-button-text text-sm" href="/">Sign In</a>
 
-        <!-- Right -->
-        <div class="flex items-center gap-8">
-
-            <!-- Search -->
-            <span class="hidden lg:block">
-                <!-- <input pInputText placeholder="Search"  /> -->
-                <p-floatlabel variant="on">
-                    <input pInputText id="over_label" autocomplete="off" />
-                    <label for="over_label">Search</label>
-                </p-floatlabel>
-            </span>
- 
-
-
-
-            @if (!user) {
-
-            <a class="p-button-text text-sm" href="/">Sign In</a>
-
-            <a class="bg-[#5F5E5E] hover:bg-[#5F5E5E]/90 text-white px-3 py-2 justify-center rounded-md" href="/signup">
-                Register
-            </a>
-
-            } @else {
-
-            <app-user-modal [user]="user"></app-user-modal>
-
-            }
-
-        </div>
-    </div>
+				<a
+					class="bg-[#5F5E5E] hover:bg-[#5F5E5E]/90 text-white px-3 py-2 justify-center rounded-md"
+					href="/signup"
+				>
+					Register
+				</a>
+			} @else {
+				<app-user-modal [user]="user"></app-user-modal>
+			}
+		</div>
+	</div>
 </header>

@@ -8,17 +8,17 @@ import { Theme } from './theme';
 import { authInterceptor } from './Services/auth.interceptor';
 
 export const appConfig: ApplicationConfig = {
-  providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
-    provideHttpClient(withInterceptors([authInterceptor])),
-    providePrimeNG({
-      theme: {
-        preset: Theme,
-        options: {
-          darkModeSelector: false || 'none',
-        },
-      },
-    }),
-  ],
+	providers: [
+		provideBrowserGlobalErrorListeners(),
+		provideRouter(routes),
+		provideHttpClient(withInterceptors([authInterceptor])),
+		providePrimeNG({
+			theme: {
+				preset: Theme,
+				options: {
+					darkModeSelector: false || 'none',
+				},
+			},
+		}),
+	],
 };

@@ -1,79 +1,86 @@
 <main class="min-h-screen flex items-center justify-center px-6 py-14 relative overflow-hidden">
+	<!-- Background Blur -->
+	<div
+		class="absolute top-[-10%] left-[-10%] w-200 h-200 bg-gray-200 rounded-full blur-[120px] opacity-20"
+	></div>
+	<div
+		class="absolute bottom-[-20%] right-[-10%] w-150 h-150 bg-[#765941] rounded-full blur-[100px] opacity-20"
+	></div>
 
-    <!-- Background Blur -->
-    <div class="absolute top-[-10%] left-[-10%] w-200 h-200 bg-gray-200 rounded-full blur-[120px] opacity-20">
-    </div>
-    <div
-        class="absolute bottom-[-20%] right-[-10%] w-150 h-150 bg-[#765941] rounded-full blur-[100px] opacity-20">
-    </div>
+	<div class="w-full max-w-md z-10">
+		<!-- Brand -->
+		<div class="text-center mb-12">
+			<h1 class="text-4xl font-serif italic mb-2">The Curator</h1>
+			<p class="text-xs uppercase tracking-widest text-gray-500">
+				Share Your Minimalist Thoughts
+			</p>
+		</div>
 
-    <div class="w-full max-w-md z-10">
+		<!-- Card -->
+		<div class="bg-white p-8 rounded-xl shadow-sm">
+			<h2 class="text-2xl font-serif mb-6">Sign In</h2>
 
-        <!-- Brand -->
-        <div class="text-center mb-12">
-            <h1 class="text-4xl font-serif italic mb-2">The Curator</h1>
-            <p class="text-xs uppercase tracking-widest text-gray-500">
-                Share Your Minimalist Thoughts
-            </p>
-        </div>
+			<form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-6">
+				<!-- Email -->
+				<div>
+					<label class="text-xs uppercase tracking-widest text-gray-500 block mb-2">
+						Email Address
+					</label>
 
-        <!-- Card -->
-        <div class="bg-white p-8 rounded-xl shadow-sm">
+					<input
+						pInputText
+						formControlName="email"
+						placeholder="curator@gmail.com"
+						class="w-full"
+					/>
 
-            <h2 class="text-2xl font-serif mb-6">Sign In</h2>
+					@if (form.get('email')?.touched && form.get('email')?.invalid) {
+						<small class="text-red-500 text-xs">Valid email required</small>
+					}
+				</div>
 
-            <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-6">
+				<!-- Password -->
+				<div>
+					<div class="flex justify-between mb-2">
+						<label class="text-xs uppercase tracking-widest text-gray-500">
+							Password
+						</label>
+						<a class="text-xs text-[#765941] cursor-pointer">Forgot password?</a>
+					</div>
 
-                <!-- Email -->
-                <div>
-                    <label class="text-xs uppercase tracking-widest text-gray-500 block mb-2">
-                        Email Address
-                    </label>
+					<input
+						type="password"
+						pInputText
+						formControlName="password"
+						placeholder="••••••••"
+						class="w-full"
+					/>
 
-                    <input pInputText formControlName="email" placeholder="curator@gmail.com" class="w-full" />
+					@if (form.get('password')?.touched && form.get('password')?.invalid) {
+						<small class="text-red-500 text-xs">Password required</small>
+					}
+				</div>
 
-                    @if (form.get('email')?.touched && form.get('email')?.invalid) {
-                    <small class="text-red-500 text-xs">Valid email required</small>
-                    }
-                </div>
+				<!-- Submit -->
+				<button
+					type="submit"
+					label="Sign In"
+					class="w-full font-serif bg-[#5F5E5E] py-2 text-white rounded-lg hover:bg-[#5F5E5E]/90 hover:cursor-pointer"
+				>
+					Sign In
+				</button>
+			</form>
 
-                <!-- Password -->
-                <div>
-                    <div class="flex justify-between mb-2">
-                        <label class="text-xs uppercase tracking-widest text-gray-500">
-                            Password
-                        </label>
-                        <a class="text-xs text-[#765941] cursor-pointer">Forgot password?</a>
-                    </div>
+			<!-- Register -->
+			<div class="mt-8 text-center text-sm text-gray-500">
+				New here?
+				<a class="text-[#765941] font-semibold cursor-pointer" href="/signup"
+					>Create account</a
+				>
+			</div>
+		</div>
 
-                    <input type="password" pInputText formControlName="password" placeholder="••••••••"
-                        class="w-full" />
-
-                    @if (form.get('password')?.touched && form.get('password')?.invalid) {
-                    <small class="text-red-500 text-xs">Password required</small>
-                    }
-                </div>
-
-                <!-- Submit -->
-                <button type="submit" label="Sign In"
-                    class="w-full font-serif  bg-[#5F5E5E] py-2 text-white rounded-lg hover:bg-[#5F5E5E]/90 hover:cursor-pointer">Sign
-                    In</button>
-
-            </form>
-
-            <!-- Register -->
-            <div class="mt-8 text-center text-sm text-gray-500">
-                New here?
-                <a class="text-[#765941] font-semibold cursor-pointer" href="/signup">Create account</a>
-            </div>
-
-        </div>
-
-        <!-- Footer -->
-        <div class="mt-10 text-center text-xs text-gray-400">
-            &copy; 2026 The Curator
-        </div>
-
-    </div>
-
+		<!-- Footer -->
+		<div class="mt-10 text-center text-xs text-gray-400">&copy; 2026 The Curator</div>
+	</div>
 </main>

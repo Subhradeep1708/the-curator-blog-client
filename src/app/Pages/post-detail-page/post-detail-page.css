@@ -1,0 +1,9 @@
+.dropcap::first-letter {
+	float: left;
+	font-size: 4rem;
+	line-height: 0.9;
+	padding-right: 8px;
+	font-family: 'Newsreader', serif;
+	font-weight: 500;
+	color: #765941;
+}

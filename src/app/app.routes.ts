@@ -6,23 +6,25 @@ import { UserList } from './Pages/user-list/user-list';
 import { MainLayout } from './Layouts/main-layout/main-layout';
 import { AuthLayout } from './Layouts/auth-layout/auth-layout';
 import { UserPosts } from './Pages/user-posts/user-posts';
+import { PostDetailPage } from './Pages/post-detail-page/post-detail-page';
 
 export const routes: Routes = [
-  {
-    path: '',
-    component: AuthLayout,
-    children: [
-      { path: '', component: Login },
-      { path: 'signup', component: SignUp },
-    ],
-  },
-  {
-    path: '',
-    component: MainLayout,
-    children: [
-      { path: 'dashboard', component: Dashboard },
-      { path: 'users', component: UserList },
-      { path: 'user-posts', component: UserPosts },
-    ],
-  },
+	{
+		path: '',
+		component: AuthLayout,
+		children: [
+			{ path: '', component: Login },
+			{ path: 'signup', component: SignUp },
+		],
+	},
+	{
+		path: '',
+		component: MainLayout,
+		children: [
+			{ path: 'dashboard', component: Dashboard },
+			{ path: 'users', component: UserList },
+			{ path: 'user-posts', component: UserPosts },
+			{ path: 'posts/:id', component: PostDetailPage },
+		],
+	},
 ];
