@@ -9,10 +9,11 @@ import { CommonModule } from '@angular/common';
 import { BlogCard } from '../../Components/blog-card/blog-card';
 import { AuthService } from '../../Services/auth.service';
 import { SelectModule } from 'primeng/select';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FloatLabel, FloatLabelModule } from 'primeng/floatlabel';
 import { InputTextModule } from 'primeng/inputtext';
 import { SkeletonModule } from 'primeng/skeleton';
+import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs';
 
 export interface Category {
 	name: string;
@@ -34,6 +35,7 @@ export interface Category {
 		InputTextModule,
 		FloatLabelModule,
 		SkeletonModule,
+		ReactiveFormsModule,
 	],
 	templateUrl: './dashboard.html',
 	styleUrl: './dashboard.css',
@@ -55,6 +57,7 @@ export class Dashboard {
 
 	categories: Category[] = [];
 	selectedCategory: string = '';
+	searchTerm = new FormControl('');
 
 	onPageChange(event: PaginatorState) {
 		this.first = event.first ?? 0;
@@ -68,8 +71,8 @@ export class Dashboard {
 
 	ngOnInit() {
 		this.initializeCategories();
+		this.setupSearch();
 		this.fetchPosts();
-		// console.log(this.posts);
 	}
 
 	initializeCategories() {
@@ -92,21 +95,35 @@ export class Dashboard {
 
 	fetchPosts() {
 		this.loading = true;
-		this.postService.getPosts(this.pageNumber, this.pageSize, this.selectedCategory).subscribe({
-			next: (res) => {
-				// console.log('API RESPONSE:', res.payload.data);
 
-				this.posts = [...res.payload.data];
-				this.totalCount = res.payload.totalCount;
-				// console.log('POSTS AFTER SET:', this.posts);
-				this.loading = false;
-				this.cdr.detectChanges();
-			},
-			error: (err) => {
-				console.error(err);
-				this.loading = true;
-			},
-		});
+		const search = this.searchTerm.value || '';
+		this.postService
+			.getPosts(this.pageNumber, this.pageSize, this.selectedCategory, search)
+			.subscribe({
+				next: (res) => {
+					// console.log('API RESPONSE:', res.payload.data);
+
+					this.posts = [...res.payload.data];
+					this.totalCount = res.payload.totalCount;
+					// console.log('POSTS AFTER SET:', this.posts);
+					this.loading = false;
+					this.cdr.detectChanges();
+				},
+				error: (err) => {
+					console.error(err);
+					this.loading = true;
+				},
+			});
+	}
+
+	setupSearch() {
+		this.searchTerm.valueChanges
+			.pipe(debounceTime(100), distinctUntilChanged())
+			.subscribe(() => {
+				this.pageNumber = 1;
+				this.first = 0;
+				this.fetchPosts();
+			});
 	}
 
 	trackById(index: number, item: any) {

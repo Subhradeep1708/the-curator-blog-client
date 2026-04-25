@@ -9,7 +9,7 @@ export class PostService {
 	private apiUrl = 'http://localhost:5085/api/Post';
 	constructor(private http: HttpClient) {}
 
-	getPosts(pageNumber: number, pageSize: number, category: string) {
+	getPosts(pageNumber: number, pageSize: number, category: string, searchParams: string) {
 		return this.http.get<ApiResponse<PaginatedPayload<Post>>>(
 			`${this.apiUrl}/getPostPaginated`,
 			{
@@ -17,6 +17,7 @@ export class PostService {
 					PageNumber: pageNumber,
 					PageSize: pageSize,
 					category: category,
+					searchParams: searchParams,
 				},
 			},
 		);

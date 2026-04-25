@@ -23,8 +23,8 @@
 			<div class="mb-6 flex justify-between">
 				<span class="hidden lg:block">
 					<p-floatlabel variant="on">
-						<input pInputText id="over_label" autocomplete="off" />
-						<label for="over_label">Search</label>
+						<input pInputText id="over_label" autocomplete="off" [formControl]="searchTerm" />
+						<label for="over_label">Search Blogs</label>
 					</p-floatlabel>
 				</span>
 				<p-select [(ngModel)]="selectedCategory" (onChange)="onCategoryChange()" [options]="categories"
@@ -37,7 +37,7 @@
 		<app-delete-post #deletePost></app-delete-post>
 
 		@if (loading) {
-		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10">
+		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10 ">
 			@for (item of [1, 2, 3, 4, 5, 6]; track item) {
 			<div class="space-y-4">
 				<p-skeleton height="12rem" />
