@@ -7,17 +7,23 @@
 	<app-create-post #createPost></app-create-post>
 	<main class="px-6 max-w-7xl mx-auto">
 		<div class="">
-			<h5 class="flex items-center text-[#7E624C] text-sm font-semibold mb-4 uppercase tracking-widest">
+			<h5 class="flex items-center text-[#7E624C] text-sm font-[NewsReader]  mb-4 uppercase tracking-widest pt-6">
 				Editorial Dashboard</h5>
-			<div class="flex justify-between">
-				<h1 class="text-2xl md:text-5xl font-[NewsReader] font-bold tracking-wide ">Blogs</h1>
+			<div class="flex justify-between items-center mb-4">
+				<h1 class="text-6xl md:text-7xl font-[Newsreader] font-bold  mb-8 tracking-wide ">Blogs
+				</h1>
 				@if (user) {
 				<button (click)="createPost.open()"
-					class="bg-[#5F5E5E] hover:bg-[#5F5E5E]/90 text-white px-4 py-0 rounded-md font-sans gap-2">
+					class="bg-[#5F5E5E] hover:bg-[#5F5E5E]/90 text-white px-4.5 py-2 rounded-md font-sans gap-2">
 					<!-- <i class="pi pi-plus text-lg"></i> -->
 					Create Post
 				</button>
 				}
+			</div>
+			<div class="mb-6 flex justify-end">
+				<p-select [(ngModel)]="selectedCategory" (onChange)="onCategoryChange()" [options]="categories"
+					optionValue="value" optionLabel="name" placeholder="Filter by Category"
+					class="md:w-56 md:justify-end" />
 			</div>
 		</div>
 

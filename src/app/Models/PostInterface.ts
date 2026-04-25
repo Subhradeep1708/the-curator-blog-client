@@ -23,6 +23,7 @@ export interface PaginatedPayload<T> {
 	totalCount: number;
 	pageNumber: number;
 	pageSize: number;
+	category: string;
 	data: T[];
 }
 

@@ -6,27 +6,13 @@
 				<a href="/dashboard"> The Curator </a>
 			</h1>
 
-			<nav
-				class="hidden md:flex gap-6 text-md items-center ml-6 text-gray-600 cursor-pointer font-[Newsreader]"
-			>
-				<a
-					routerLink="/dashboard"
-					routerLinkActive="font-semibold border-b-2 border-[#765941]"
-					class="hover:text-black"
-					>Blogs</a
-				>
-				<a
-					routerLink="/users"
-					routerLinkActive="font-semibold border-b-2 border-[#765941]"
-					class="hover:text-black"
-					>Directory</a
-				>
-				<a
-					routerLink="/user-posts"
-					routerLinkActive="font-semibold border-b-2 border-[#765941]"
-					class="hover:text-black"
-					>My Posts</a
-				>
+			<nav class="hidden md:flex gap-6 text-md items-center ml-6 text-gray-600 cursor-pointer font-[Newsreader]">
+				<a routerLink="/dashboard" routerLinkActive="font-semibold border-b-2 border-[#765941]"
+					class="hover:text-black">Blogs</a>
+				<a routerLink="/users" routerLinkActive="font-semibold border-b-2 border-[#765941]"
+					class="hover:text-black">Directory</a>
+				<a routerLink="/user-posts" routerLinkActive="font-semibold border-b-2 border-[#765941]"
+					class="hover:text-black">My Posts</a>
 				<!-- <a routerLinkActive="font-semibold border-b-2 border-[#765941]" class="hover:text-black">Essays</a> -->
 			</nav>
 		</div>
@@ -34,25 +20,21 @@
 		<!-- Right -->
 		<div class="flex items-center gap-8">
 			<!-- Search -->
-			<span class="hidden lg:block">
-				<!-- <input pInputText placeholder="Search"  /> -->
+			<!-- <span class="hidden lg:block">
 				<p-floatlabel variant="on">
 					<input pInputText id="over_label" autocomplete="off" />
 					<label for="over_label">Search</label>
 				</p-floatlabel>
-			</span>
+			</span> -->
 
 			@if (!user) {
-				<a class="p-button-text text-sm" href="/">Sign In</a>
+			<a class="p-button-text text-sm" href="/">Sign In</a>
 
-				<a
-					class="bg-[#5F5E5E] hover:bg-[#5F5E5E]/90 text-white px-3 py-2 justify-center rounded-md"
-					href="/signup"
-				>
-					Register
-				</a>
+			<a class="bg-[#5F5E5E] hover:bg-[#5F5E5E]/90 text-white px-3 py-2 justify-center rounded-md" href="/signup">
+				Register
+			</a>
 			} @else {
-				<app-user-modal [user]="user"></app-user-modal>
+			<app-user-modal [user]="user"></app-user-modal>
 			}
 		</div>
 	</div>

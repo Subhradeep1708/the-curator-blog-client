@@ -8,10 +8,26 @@ import { DeletePost } from '../../Components/delete-post/delete-post';
 import { CommonModule } from '@angular/common';
 import { BlogCard } from '../../Components/blog-card/blog-card';
 import { AuthService } from '../../Services/auth.service';
+import { SelectModule } from 'primeng/select';
+import { FormsModule } from '@angular/forms';
+
+export interface Category {
+	name: string;
+	value: string;
+}
 
 @Component({
 	selector: 'app-dashboard',
-	imports: [CommonModule, BlogCard, PaginatorModule, UpdatePost, DeletePost, CreatePost],
+	imports: [
+		CommonModule,
+		BlogCard,
+		PaginatorModule,
+		UpdatePost,
+		DeletePost,
+		CreatePost,
+		SelectModule,
+		FormsModule,
+	],
 	templateUrl: './dashboard.html',
 	styleUrl: './dashboard.css',
 })
@@ -29,6 +45,9 @@ export class Dashboard {
 	first: number = 0;
 	rows: number = 5;
 
+	categories: Category[] = [];
+	selectedCategory: string = '';
+
 	onPageChange(event: PaginatorState) {
 		this.first = event.first ?? 0;
 		this.rows = event.rows ?? 10;
@@ -40,12 +59,31 @@ export class Dashboard {
 	}
 
 	ngOnInit() {
+		this.initializeCategories();
 		this.fetchPosts();
 		// console.log(this.posts);
 	}
 
+	initializeCategories() {
+		this.categories = [
+			{ name: 'All Categories', value: '' },
+			{ name: 'Technology', value: 'Tech' },
+			{ name: 'Business', value: 'Business' },
+			{ name: 'Innovation', value: 'Innovation' },
+			{ name: 'Health', value: 'Health' },
+			{ name: 'Education', value: 'Education' },
+			{ name: 'Other', value: 'Other' },
+		];
+	}
+
+	onCategoryChange() {
+		this.pageNumber = 1;
+		this.first = 0;
+		this.fetchPosts();
+	}
+
 	fetchPosts() {
-		this.postService.getPosts(this.pageNumber, this.pageSize).subscribe({
+		this.postService.getPosts(this.pageNumber, this.pageSize, this.selectedCategory).subscribe({
 			next: (res) => {
 				// console.log('API RESPONSE:', res.payload.data);
 
