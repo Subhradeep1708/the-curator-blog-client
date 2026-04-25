@@ -61,7 +61,7 @@ export class AuthService {
 	//send refresh token to backend
 	refreshToken() {
 		const refreshToken = localStorage.getItem('RefreshToken');
-		return this.http.post<any>(`${this.apiUrl}/refresh`, refreshToken);
+		return this.http.post<any>(`${this.apiUrl}/refresh`, { refreshToken: refreshToken });
 	}
 
 	getToken() {

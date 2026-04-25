@@ -7,3 +7,50 @@
 	font-weight: 500;
 	color: #765941;
 }
+
+/* .prose img {
+	margin: 1.5rem 0;
+	border-radius: 10px;
+} */
+
+/* Container safety */
+.prose {
+	max-width: 100%;
+	overflow-wrap: anywhere;
+}
+
+/* Fix images */
+.prose img {
+	max-width: 100% !important;
+	height: auto !important;
+	border-radius: 12px;
+	display: block;
+	margin: 1.5rem auto;
+}
+
+/* Fix long text / links */
+.prose p,
+.prose span,
+.prose a {
+	word-break: break-word;
+	overflow-wrap: break-word;
+}
+
+/* Fix headings spacing */
+.prose h1,
+.prose h2,
+.prose h3 {
+	margin-top: 1.5rem;
+	margin-bottom: 1rem;
+}
+
+/* Lists */
+.prose ul {
+	padding-left: 1.5rem;
+	list-style: disc;
+}
+
+/* Prevent horizontal scroll */
+.prose * {
+	max-width: 100%;
+}

@@ -55,4 +55,9 @@ export class PostDetailPage {
 	toggleSave() {
 		this.isSaved = !this.isSaved;
 	}
+
+	formatContent(content: string): string {
+		if (!content) return '';
+		return content.replace(/<[^>]*>/g, '');
+	}
 }

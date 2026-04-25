@@ -1,11 +1,8 @@
 <main class="min-h-screen flex items-center justify-center px-6 py-14 relative overflow-hidden">
 	<!-- Background Blur -->
-	<div
-		class="absolute top-[-10%] left-[-10%] w-200 h-200 bg-gray-200 rounded-full blur-[120px] opacity-20"
-	></div>
-	<div
-		class="absolute bottom-[-20%] right-[-10%] w-150 h-full bg-orange-200 rounded-full blur-[100px] opacity-20"
-	></div>
+	<div class="absolute top-[-10%] left-[-10%] w-200 h-200 bg-gray-200 rounded-full blur-[120px] opacity-20"></div>
+	<div class="absolute bottom-[-20%] right-[-10%] w-150 h-full bg-orange-200 rounded-full blur-[100px] opacity-20">
+	</div>
 
 	<div class="w-full max-w-md z-10">
 		<!-- Brand -->
@@ -18,7 +15,7 @@
 
 		<!-- Card -->
 		<div class="bg-white p-8 rounded-xl shadow-sm">
-			<h2 class="text-2xl font-serif mb-6">Create Account</h2>
+			<h2 class="text-2xl font-serif mb-6 text-center">Create Account</h2>
 
 			<form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-6">
 				<!-- Email -->
@@ -27,15 +24,10 @@
 						First Name
 					</label>
 
-					<input
-						pInputText
-						formControlName="firstName"
-						placeholder="First name"
-						class="w-full"
-					/>
+					<input pInputText formControlName="firstName" placeholder="First name" class="w-full" />
 
 					@if (form.get('firstName')?.touched && form.get('firstName')?.invalid) {
-						<small class="text-red-500 text-xs">First name required</small>
+					<small class="text-red-500 text-xs">First name required</small>
 					}
 				</div>
 				<div>
@@ -43,15 +35,10 @@
 						Last Name
 					</label>
 
-					<input
-						pInputText
-						formControlName="lastName"
-						placeholder="Last Name"
-						class="w-full"
-					/>
+					<input pInputText formControlName="lastName" placeholder="Last Name" class="w-full" />
 
 					@if (form.get('lastName')?.touched && form.get('lastName')?.invalid) {
-						<small class="text-red-500 text-xs">Last Name required</small>
+					<small class="text-red-500 text-xs">Last Name required</small>
 					}
 				</div>
 				<div>
@@ -59,15 +46,10 @@
 						Email Address
 					</label>
 
-					<input
-						pInputText
-						formControlName="email"
-						placeholder="curator@gmail.com"
-						class="w-full"
-					/>
+					<input pInputText formControlName="email" placeholder="curator@gmail.com" class="w-full" />
 
 					@if (form.get('email')?.touched && form.get('email')?.invalid) {
-						<small class="text-red-500 text-xs">Valid email required</small>
+					<small class="text-red-500 text-xs">Valid email required</small>
 					}
 				</div>
 
@@ -80,25 +62,17 @@
 						<a class="text-xs text-[#765941] cursor-pointer">Forgot password?</a>
 					</div>
 
-					<input
-						type="password"
-						pInputText
-						formControlName="password"
-						placeholder="••••••••"
-						class="w-full"
-					/>
+					<input type="password" pInputText formControlName="password" placeholder="••••••••"
+						class="w-full" />
 
 					@if (form.get('password')?.touched && form.get('password')?.invalid) {
-						<small class="text-red-500 text-xs">Password required</small>
+					<small class="text-red-500 text-xs">Password required</small>
 					}
 				</div>
 
 				<!-- Submit -->
-				<button
-					type="submit"
-					label="Sign In"
-					class="w-full font-serif bg-[#5F5E5E] py-2 text-white rounded-lg hover:bg-[#5F5E5E]/90 hover:cursor-pointer"
-				>
+				<button type="submit" label="Sign In"
+					class="w-full font-serif bg-[#5F5E5E] py-2 text-white rounded-lg hover:bg-[#5F5E5E]/90 hover:cursor-pointer">
 					Register
 				</button>
 			</form>

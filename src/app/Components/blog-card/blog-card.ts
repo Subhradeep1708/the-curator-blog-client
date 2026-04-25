@@ -49,4 +49,9 @@ export class BlogCard implements OnInit {
 	goToPostPage() {
 		this.router.navigate(['/posts', this.post.id]);
 	}
+
+	formatContent(content: string): string {
+		if (!content) return '';
+		return content.replace(/<[^>]*>/g, '');
+	}
 }

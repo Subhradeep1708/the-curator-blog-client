@@ -13,6 +13,7 @@ import { DialogModule } from 'primeng/dialog';
 import { AutoCompleteModule } from 'primeng/autocomplete';
 import { SelectModule } from 'primeng/select';
 import { AuthService } from '../../Services/auth.service';
+import { EditorModule } from 'primeng/editor';
 
 export interface Category {
 	name: string;
@@ -29,6 +30,8 @@ export interface Category {
 		AutoCompleteModule,
 		FormsModule,
 		SelectModule,
+		EditorModule,
+		FormsModule,
 	],
 	templateUrl: './create-post.html',
 	styleUrl: './create-post.css',
@@ -60,9 +63,24 @@ export class CreatePost {
 		// console.log('UserId:', userId);
 
 		// const user = JSON.parse(localStorage.getItem('user') || '{}');
+		// 		let content = this.form.value.content;
+
+		// 		// Extract first image
+		// 		const imgMatch = content.match(/<img[^>]+>/);
+
+		// 		// Extract first text as title
+		// 		const textMatch = content.replace(/<[^>]*>/g, '').split('\n')[0];
+
+		// 		const formattedContent = `
+		//     <h1>${this.form.value.title}</h1>
+		//     ${imgMatch ? imgMatch[0] : ''}
+		//     ${content}
+		//   `;
 
 		const payload = {
-			...this.form.value,
+			title: this.form.value.title,
+			content: this.form.value.content,
+			category: this.form.value.category,
 			userId: userId,
 		};
 

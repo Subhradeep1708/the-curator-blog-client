@@ -2,10 +2,8 @@
 	<article class="max-w-4xl mx-auto">
 		<!-- Back Button -->
 		<div class="mb-12">
-			<button
-				(click)="goBack()"
-				class="flex items-center gap-2 text-gray-500 hover:text-gray-800/80 cursor-pointer text-sm uppercase tracking-widest"
-			>
+			<button (click)="goBack()"
+				class="flex items-center gap-2 text-gray-500 hover:text-gray-800/80 cursor-pointer text-sm uppercase tracking-widest">
 				<i class="pi pi-arrow-left" style="font-size: 0.8rem"></i>
 				Back to Dashboard
 			</button>
@@ -14,9 +12,7 @@
 		<!-- Header -->
 		<header class="mb-16">
 			<!-- Category -->
-			<span
-				class="px-3 py-1 rounded-full bg-gray-200 text-gray-600 text-xs uppercase tracking-widest"
-			>
+			<span class="px-3 py-1 rounded-full bg-gray-200 text-gray-600 text-xs uppercase tracking-widest">
 				{{ post?.category }}
 			</span>
 
@@ -43,11 +39,12 @@
 				</div>
 			</div>
 			<div class="col-span-3">
-				<p
-					class="dropcap text-lg md:text-md font-[NewsReader] leading-8 text-gray-700 whitespace-pre-line"
-				>
+				<!-- <p class="dropcap text-lg md:text-md font-[NewsReader] leading-8 text-gray-700 whitespace-pre-line"
+					[innerHTML]="post.content">
 					{{ post?.content }}
-				</p>
+				</p> -->
+				<div class="dropcap prose prose-lg max-w-none font-[NewsReader]" [innerHTML]="post?.content">
+				</div>
 			</div>
 		</section>
 
@@ -62,19 +59,13 @@
 					<i class="pi pi-share-alt"></i>
 				</button>
 				@if (!isSaved) {
-					<button
-						(click)="toggleSave()"
-						class="text-gray-500 hover:text-black hover:cursor-pointer"
-					>
-						<i class="pi pi-bookmark"></i>
-					</button>
+				<button (click)="toggleSave()" class="text-gray-500 hover:text-black hover:cursor-pointer">
+					<i class="pi pi-bookmark"></i>
+				</button>
 				} @else {
-					<button
-						(click)="toggleSave()"
-						class="text-gray-500 hover:text-black hover:cursor-pointer"
-					>
-						<i class="pi pi-bookmark-fill"></i>
-					</button>
+				<button (click)="toggleSave()" class="text-gray-500 hover:text-black hover:cursor-pointer">
+					<i class="pi pi-bookmark-fill"></i>
+				</button>
 				}
 			</div>
 		</footer>
