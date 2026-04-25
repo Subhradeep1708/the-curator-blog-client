@@ -23,9 +23,9 @@
     </p-dialog>
 </div> -->
 <div class="card flex justify-center">
-	<p-popover #op>
-		<ng-template #content>
-			<!-- <div class="px-4 " >
+    <p-popover #op>
+        <ng-template #content>
+            <!-- <div class="px-4 " >
                 <h4 class="text-lg font-semibold">{{user.firstname}}</h4>
                 <h3 class="text-sm font-light mb-2">{{user.email}}</h3>
                 <button 
@@ -33,27 +33,22 @@
                 (click)="logout()"
                 >Logout</button>
             </div> -->
-			@if (user) {
-				<div class="px-4">
-					<h4 class="text-lg font-semibold">{{ user.firstname }}</h4>
-					<h3 class="text-sm font-light mb-2">{{ user.email }}</h3>
+            @if (user) {
+            <div class="px-4">
+                <h4 class="text-lg font-semibold">{{ user.firstname }}</h4>
+                <h3 class="text-sm font-light mb-2">{{ user.email }}</h3>
 
-					<button
-						class="mt-2 border border-red-400/90 text-red-400 w-full bg-red-100/60 hover:bg-red-100/90 p-1 rounded-md cursor-pointer text-center"
-						(click)="logout()"
-					>
-						Logout
-					</button>
-				</div>
-			} @else {
-				<p>Loading...</p>
-			}
-		</ng-template>
-	</p-popover>
-	<p-button
-		(click)="op.toggle($event)"
-		icon="pi pi-user"
-		[label]="user?.firstname || 'User'"
-		styleClass="!bg-[#5F5E5E] !border-none !text-white hover:!bg-[#4a4949]"
-	></p-button>
+                <button
+                    class="mt-2 border border-red-400/90 text-red-400 w-full bg-red-100/60 hover:bg-red-100/90 p-1 rounded-md cursor-pointer text-center"
+                    (click)="logout()">
+                    Logout
+                </button>
+            </div>
+            } @else {
+            <p>Loading...</p>
+            }
+        </ng-template>
+    </p-popover>
+    <p-button (click)="op.toggle($event)" icon="pi pi-user" [label]="user?.firstname || 'User'"
+        styleClass="!bg-[#5F5E5E] !border-none !text-white hover:!bg-[#4a4949]"></p-button>
 </div>

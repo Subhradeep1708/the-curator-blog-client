@@ -10,6 +10,9 @@ import { BlogCard } from '../../Components/blog-card/blog-card';
 import { AuthService } from '../../Services/auth.service';
 import { SelectModule } from 'primeng/select';
 import { FormsModule } from '@angular/forms';
+import { FloatLabel, FloatLabelModule } from 'primeng/floatlabel';
+import { InputTextModule } from 'primeng/inputtext';
+import { SkeletonModule } from 'primeng/skeleton';
 
 export interface Category {
 	name: string;
@@ -27,6 +30,10 @@ export interface Category {
 		CreatePost,
 		SelectModule,
 		FormsModule,
+		FloatLabel,
+		InputTextModule,
+		FloatLabelModule,
+		SkeletonModule,
 	],
 	templateUrl: './dashboard.html',
 	styleUrl: './dashboard.css',
@@ -41,6 +48,7 @@ export class Dashboard {
 	totalCount = 0;
 	pageNumber = 1;
 	pageSize = 5;
+	loading = false;
 
 	first: number = 0;
 	rows: number = 5;
@@ -83,6 +91,7 @@ export class Dashboard {
 	}
 
 	fetchPosts() {
+		this.loading = true;
 		this.postService.getPosts(this.pageNumber, this.pageSize, this.selectedCategory).subscribe({
 			next: (res) => {
 				// console.log('API RESPONSE:', res.payload.data);
@@ -90,11 +99,12 @@ export class Dashboard {
 				this.posts = [...res.payload.data];
 				this.totalCount = res.payload.totalCount;
 				// console.log('POSTS AFTER SET:', this.posts);
-
+				this.loading = false;
 				this.cdr.detectChanges();
 			},
 			error: (err) => {
 				console.error(err);
+				this.loading = true;
 			},
 		});
 	}
