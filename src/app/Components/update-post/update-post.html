@@ -2,12 +2,12 @@
 	<form [formGroup]="form" class="space-y-4">
 		<input pInputText formControlName="title" placeholder="Title" class="w-full" />
 
-		<textarea
-			pInputText
-			formControlName="content"
-			placeholder="Content"
-			class="w-full h-32"
-		></textarea>
+		<p-editor formControlName="content" [style]="{ height: '320px' }" />
+
+		<div class="card flex justify-center">
+			<p-select formControlName="category" [options]="categories" optionValue="value" optionLabel="name"
+				placeholder="Select a Category" class="w-full md:w-56" [fluid]="true" />
+		</div>
 
 		<button pButton label="Update" (click)="submit()" class="w-full"></button>
 	</form>

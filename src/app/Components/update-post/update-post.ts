@@ -6,10 +6,20 @@ import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { AuthService } from '../../Services/auth.service';
 import { Category } from '../create-post/create-post';
+import { EditorModule } from 'primeng/editor';
+import { SelectModule } from 'primeng/select';
 
 @Component({
 	selector: 'app-update-post',
-	imports: [Dialog, ReactiveFormsModule, DialogModule, InputTextModule, ButtonModule],
+	imports: [
+		Dialog,
+		ReactiveFormsModule,
+		DialogModule,
+		InputTextModule,
+		ButtonModule,
+		EditorModule,
+		SelectModule,
+	],
 	templateUrl: './update-post.html',
 	styleUrl: './update-post.css',
 })
@@ -56,6 +66,7 @@ export class UpdatePost implements OnInit {
 				this.form.patchValue({
 					title: post.title,
 					content: post.content,
+					category: post.category,
 				});
 			},
 			error: (err) => console.error(err),
