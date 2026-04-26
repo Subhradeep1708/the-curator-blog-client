@@ -1,0 +1,42 @@
+@if (user == null) {
+<div class="pt-32 pb-24 px-8 max-w-360 mx-auto text-center">
+    <h1 class="text-3xl md:text-5xl font-[Newsreader] font-bold tracking-tight mb-8 capitalize">
+        Login to See Your Saved Blogs...
+    </h1>
+</div>
+} @else {
+<main class="pt-32 pb-24 px-8 max-w-360 mx-auto">
+    <header class="mb-20 text-center">
+        <h1 class="text-5xl md:text-7xl font-[Newsreader] font-bold tracking-tight mb-8">
+            Saved Posts
+        </h1>
+        <p
+            class="flex justify-center items-center text-[#7E624C] text-sm font-[NewsReader]  mb-4 uppercase tracking-widest ">
+            Your
+            bookmarked articles</p>
+    </header>
+
+    @if (loading) {
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10">
+        @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+        <div class="space-y-4">
+            <p-skeleton height="12rem" />
+            <p-skeleton height="2rem" />
+            <p-skeleton height="1rem" width="80%" />
+            <p-skeleton height="1rem" width="60%" />
+        </div>
+        }
+    </div>
+    } @else if (posts.length === 0) {
+    <p
+        class="mt-6 text-gray-400 text-center text-5xl capitalize md:text-7xl font-[Newsreader] font-bold tracking-tight mb-8">
+        No saved posts yet</p>
+    } @else {
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10">
+        @for (post of posts; track post.id) {
+        <app-blog-card [post]="post" [showBookmark]="false"></app-blog-card>
+        }
+    </div>
+    }
+</main>
+}

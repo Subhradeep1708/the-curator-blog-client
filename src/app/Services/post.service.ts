@@ -57,4 +57,8 @@ export class PostService {
 	getBookmarkedPosts() {
 		return this.http.get<ApiResponse<string[]>>(`${this.bookmarkApiUrl}/bookmarked-posts`);
 	}
+
+	getBookmarkedPostsFull() {
+		return this.http.get<ApiResponse<Post[]>>(`${this.bookmarkApiUrl}/bookmarked-posts-full`);
+	}
 }

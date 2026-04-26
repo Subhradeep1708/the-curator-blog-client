@@ -39,10 +39,10 @@
 	class="group cursor-pointer flex flex-col justify-between p-8 min-h-80 bg-surface-container-low transition-all duration-500 hover:bg-surface-container-high h-full bg-[#F5F3F3] rounded-xl hover:shadow-md">
 	<div class="flex-1">
 		<!-- Top Row -->
-		<div class="flex justify-between items-start mb-6">
+		<div class="flex justify-between items-start mb-6 ">
 			<!-- Category -->
 			<span
-				class="bg-gray-200 text-gray-600 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">
+				class="bg-gray-200 text-gray-600 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest  self-center">
 				{{ post.category }}
 			</span>
 
@@ -57,7 +57,7 @@
 			</button>
 			} @else if (!showBookmark && isOwner) {
 			<!-- Edit/Delete Buttons (for own posts on user-posts page) -->
-			<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition">
+			<div class="flex gap-1  ">
 				<button (click)="editPost()" class="text-gray-500 hover:bg-gray-200/50 h-8 w-8 rounded-lg">
 					<i class="pi pi-pencil"></i>
 				</button>

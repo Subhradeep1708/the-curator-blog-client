@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, inject, OnChanges, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { UserService } from '../../Services/user.service';
 import { CommonModule } from '@angular/common';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -44,44 +44,6 @@ export class UserList implements OnInit {
 				},
 			});
 	}
-
-	// ngOnInit() {
-	// 		this.initializeCategories();
-	// 		this.fetchBookmarkedPosts();
-	// 		this.fetchPosts();
-	// 		this.searchTerm.valueChanges
-	// 			.pipe(
-	// 				debounceTime(100),
-	// 				distinctUntilChanged(),
-	// 				map((value) => value ?? ''),
-	// 				filter((value) => value.length === 0 || value.length >= 2),
-	// 				tap(() => {
-	// 					this.pageNumber = 1;
-	// 					this.first = 0;
-	// 					this.loading = true;
-	// 				}),
-
-	// 				switchMap((search) =>
-	// 					this.postService.getPosts(
-	// 						this.pageNumber,
-	// 						this.pageSize,
-	// 						this.selectedCategory,
-	// 						search,
-	// 					),
-	// 				),
-	// 			)
-	// 			.subscribe({
-	// 				next: (res) => {
-	// 					this.posts = [...res.payload.data];
-	// 					this.totalCount = res.payload.totalCount;
-	// 					this.loading = false;
-	// 				},
-	// 				error: (err) => {
-	// 					console.error(err);
-	// 					this.loading = false;
-	// 				},
-	// 			});
-	// 	}
 
 	fetchAllUsers() {
 		this.userService.getAllUsers().subscribe({

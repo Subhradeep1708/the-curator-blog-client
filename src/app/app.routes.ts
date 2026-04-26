@@ -7,6 +7,7 @@ import { MainLayout } from './Layouts/main-layout/main-layout';
 import { AuthLayout } from './Layouts/auth-layout/auth-layout';
 import { UserPosts } from './Pages/user-posts/user-posts';
 import { PostDetailPage } from './Pages/post-detail-page/post-detail-page';
+import { BookmarkedPosts } from './Pages/bookmarked-posts/bookmarked-posts';
 
 export const routes: Routes = [
 	{
@@ -25,6 +26,7 @@ export const routes: Routes = [
 			{ path: 'users', component: UserList },
 			{ path: 'user-posts', component: UserPosts },
 			{ path: 'posts/:id', component: PostDetailPage },
+			{ path: 'bookmark', component: BookmarkedPosts },
 		],
 	},
 ];
