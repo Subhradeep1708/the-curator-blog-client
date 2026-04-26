@@ -13,7 +13,7 @@ import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FloatLabel, FloatLabelModule } from 'primeng/floatlabel';
 import { InputTextModule } from 'primeng/inputtext';
 import { SkeletonModule } from 'primeng/skeleton';
-import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs';
+import { debounceTime, distinctUntilChanged, filter, map, switchMap, tap } from 'rxjs';
 
 export interface Category {
 	name: string;
@@ -51,6 +51,7 @@ export class Dashboard {
 	pageNumber = 1;
 	pageSize = 5;
 	loading = false;
+	bookmarkedPostIds: string[] = [];
 
 	first: number = 0;
 	rows: number = 5;
@@ -71,8 +72,40 @@ export class Dashboard {
 
 	ngOnInit() {
 		this.initializeCategories();
-		this.setupSearch();
+		this.fetchBookmarkedPosts();
 		this.fetchPosts();
+		this.searchTerm.valueChanges
+			.pipe(
+				debounceTime(500),
+				distinctUntilChanged(),
+				map((value) => value ?? ''),
+				filter((value) => value.length === 0 || value.length >= 2),
+				tap(() => {
+					this.pageNumber = 1;
+					this.first = 0;
+					this.loading = true;
+				}),
+
+				switchMap((search) =>
+					this.postService.getPosts(
+						this.pageNumber,
+						this.pageSize,
+						this.selectedCategory,
+						search,
+					),
+				),
+			)
+			.subscribe({
+				next: (res) => {
+					this.posts = [...res.payload.data];
+					this.totalCount = res.payload.totalCount;
+					this.loading = false;
+				},
+				error: (err) => {
+					console.error(err);
+					this.loading = false;
+				},
+			});
 	}
 
 	initializeCategories() {
@@ -91,6 +124,21 @@ export class Dashboard {
 		this.pageNumber = 1;
 		this.first = 0;
 		this.fetchPosts();
+	}
+
+	fetchBookmarkedPosts() {
+		this.postService.getBookmarkedPosts().subscribe({
+			next: (res) => {
+				console.log('Bookmarked posts response:', res);
+				console.log('Bookmarked IDs:', res.payload);
+				// Create a new array reference to trigger change detection
+				this.bookmarkedPostIds = [...(res.payload || [])];
+				console.log('Updated bookmarkedPostIds array:', this.bookmarkedPostIds);
+			},
+			error: (err) => {
+				console.error('Failed to fetch bookmarked posts:', err);
+			},
+		});
 	}
 
 	fetchPosts() {
@@ -116,15 +164,15 @@ export class Dashboard {
 			});
 	}
 
-	setupSearch() {
-		this.searchTerm.valueChanges
-			.pipe(debounceTime(100), distinctUntilChanged())
-			.subscribe(() => {
-				this.pageNumber = 1;
-				this.first = 0;
-				this.fetchPosts();
-			});
-	}
+	// setupSearch() {
+	// 	this.searchTerm.valueChanges
+	// 		.pipe(debounceTime(300), distinctUntilChanged())
+	// 		.subscribe(() => {
+	// 			this.pageNumber = 1;
+	// 			this.first = 0;
+	// 			this.fetchPosts();
+	// 		});
+	// }
 
 	trackById(index: number, item: any) {
 		return item.id;

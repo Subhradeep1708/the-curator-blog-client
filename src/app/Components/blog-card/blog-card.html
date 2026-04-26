@@ -60,6 +60,14 @@
 			}
 		</div>
 
+		<button (click)="toggleBookmark()" [disabled]="isBookmarkLoading"
+			[ngClass]="isBookMarked ? 'text-gray-900' : 'text-gray-400'"
+			class="hover:text-gray-900 hover:cursor-pointer transition-colors disabled:opacity-50">
+			<i class="pi"
+				[ngClass]="isBookmarkLoading ? 'pi-spinner pi-spin' : (isBookMarked ? 'pi-bookmark-fill' : 'pi-bookmark')"></i>
+		</button>
+
+
 		<div class="" (click)="goToPostPage()">
 			<!-- Title -->
 			<h2

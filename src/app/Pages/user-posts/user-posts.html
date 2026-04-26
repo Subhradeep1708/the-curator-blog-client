@@ -1,43 +1,52 @@
 @if (user == null) {
-	<div class="pt-32 pb-24 px-8 max-w-360 mx-auto text-center">
-		<!-- <h1 class="text-5xl">Login to See Your Posts</h1> -->
-		<h1 class="text-3xl md:text-5xl font-[Newsreader] font-bold tracking-tight mb-8">
-			Login to See Your Posts...
-		</h1>
-	</div>
+<div class="pt-32 pb-24 px-8 max-w-360 mx-auto text-center">
+	<!-- <h1 class="text-5xl">Login to See Your Posts</h1> -->
+	<h1 class="text-3xl md:text-5xl font-[Newsreader] font-bold tracking-tight mb-8">
+		Login to See Your Posts...
+	</h1>
+</div>
 } @else {
-	<main class="pt-32 pb-24 px-8 max-w-360 mx-auto">
-		<header class="mb-20 text-center">
-			<h1 class="text-6xl md:text-7xl font-[Newsreader] font-bold tracking-tight mb-8">
-				My Posts
-			</h1>
+<main class="pt-32 pb-24 px-8 max-w-360 mx-auto">
+	<header class="mb-20 text-center">
+		<h1 class="text-5xl md:text-7xl font-[Newsreader] font-bold tracking-tight mb-8">
+			My Posts
+		</h1>
 
-			<div class="max-w-xl mx-auto relative">
-				<!-- <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+		<div class="max-w-xl mx-auto relative">
+			<!-- <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
                 <span class="material-symbols-outlined text-outline">search</span>
             </div> -->
 
-				<input
-					type="text"
-					placeholder="Search the post directory..."
-					class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest border border-outline-variant/15 rounded-xl focus:ring-0 focus:border-primary transition-all font-body text-on-surface placeholder:text-on-surface-variant/50"
-				/>
-			</div>
-		</header>
-		<app-update-post #updatePost></app-update-post>
-		<app-delete-post #deletePost></app-delete-post>
-		@if (allPosts.length === 0) {
-			<p class="mt-6 text-gray-500">Loading...</p>
-		} @else {
-			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10">
-				@for (post of allPosts; track post.id) {
-					<app-blog-card
-						[post]="post"
-						(edit)="updatePost.open($event)"
-						(delete)="deletePost.open($event)"
-					></app-blog-card>
-				}
-			</div>
+			<input type="text" placeholder="Search the post directory..."
+				class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest border border-outline-variant/15 rounded-xl focus:ring-0 focus:border-primary transition-all font-body text-on-surface placeholder:text-on-surface-variant/50" />
+		</div>
+	</header>
+	<app-update-post #updatePost></app-update-post>
+	<app-delete-post #deletePost></app-delete-post>
+	@if(loading){
+	<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10 ">
+		@for (item of [1, 2, 3, 4, 5, 6]; track item) {
+		<div class="space-y-4">
+			<p-skeleton height="12rem" />
+			<p-skeleton height="2rem" />
+			<p-skeleton height="1rem" width="80%" />
+			<p-skeleton height="1rem" width="60%" />
+		</div>
 		}
-	</main>
+	</div>
+	}
+	@else if (allPosts.length === 0) {
+	<p
+		class="mt-6 text-gray-400 text-center text-5xl capitalize md:text-7xl font-[Newsreader] font-bold tracking-tight mb-8">
+		No posts yet</p>
+	}
+	@else {
+	<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10">
+		@for (post of allPosts; track post.id) {
+		<app-blog-card [post]="post" (edit)="updatePost.open($event)"
+			(delete)="deletePost.open($event)"></app-blog-card>
+		}
+	</div>
+	}
+</main>
 }

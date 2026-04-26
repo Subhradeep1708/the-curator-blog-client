@@ -42,4 +42,20 @@ export class PostService {
 	deletePost(id: any) {
 		return this.http.delete(`${this.apiUrl}/deletePost/${id}`);
 	}
+
+	toggleBookmark(postId: string) {
+		return this.http.post<ApiResponse<boolean>>(
+			'http://localhost:5085/api/Bookmark/toggle',
+			JSON.stringify(postId),
+			{
+				headers: { 'Content-Type': 'application/json' },
+			},
+		);
+	}
+
+	getBookmarkedPosts() {
+		return this.http.get<ApiResponse<string[]>>(
+			'http://localhost:5085/api/Bookmark/bookmarked-posts',
+		);
+	}
 }
