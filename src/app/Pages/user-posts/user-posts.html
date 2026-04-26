@@ -43,7 +43,7 @@
 	@else {
 	<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10">
 		@for (post of allPosts; track post.id) {
-		<app-blog-card [post]="post" (edit)="updatePost.open($event)"
+		<app-blog-card [post]="post" [showBookmark]="false" (edit)="updatePost.open($event)"
 			(delete)="deletePost.open($event)"></app-blog-card>
 		}
 	</div>

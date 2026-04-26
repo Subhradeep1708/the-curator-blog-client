@@ -37,6 +37,7 @@ export class BlogCard implements OnInit, OnChanges {
 	isBookmarkLoading = false;
 	@Input({ required: true }) post!: Post;
 	@Input() bookmarkedPostIds: string[] = [];
+	@Input() showBookmark: boolean = false;
 	@Output() edit = new EventEmitter<string>();
 	@Output() delete = new EventEmitter<string>();
 	@Output() bookmarkToggled = new EventEmitter<void>();

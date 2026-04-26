@@ -47,7 +47,16 @@
 			</span>
 
 			<!-- Actions -->
-			@if (isOwner) {
+			@if (showBookmark && !isOwner) {
+			<!-- Bookmark Button (for other users' posts on dashboard) -->
+			<button (click)="toggleBookmark()" [disabled]="isBookmarkLoading"
+				[ngClass]="isBookMarked ? 'text-gray-900' : 'text-gray-400'"
+				class="hover:text-gray-900 hover:cursor-pointer transition-colors disabled:opacity-50">
+				<i class="pi"
+					[ngClass]="isBookmarkLoading ? 'pi-spinner pi-spin' : (isBookMarked ? 'pi-bookmark-fill' : 'pi-bookmark')"></i>
+			</button>
+			} @else if (!showBookmark && isOwner) {
+			<!-- Edit/Delete Buttons (for own posts on user-posts page) -->
 			<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition">
 				<button (click)="editPost()" class="text-gray-500 hover:bg-gray-200/50 h-8 w-8 rounded-lg">
 					<i class="pi pi-pencil"></i>
@@ -60,12 +69,7 @@
 			}
 		</div>
 
-		<button (click)="toggleBookmark()" [disabled]="isBookmarkLoading"
-			[ngClass]="isBookMarked ? 'text-gray-900' : 'text-gray-400'"
-			class="hover:text-gray-900 hover:cursor-pointer transition-colors disabled:opacity-50">
-			<i class="pi"
-				[ngClass]="isBookmarkLoading ? 'pi-spinner pi-spin' : (isBookMarked ? 'pi-bookmark-fill' : 'pi-bookmark')"></i>
-		</button>
+
 
 
 		<div class="" (click)="goToPostPage()">

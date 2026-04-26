@@ -54,8 +54,8 @@
 		} @else {
 		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10">
 			@for (post of posts; track post.id) {
-			<app-blog-card [post]="post" [bookmarkedPostIds]="bookmarkedPostIds" (edit)="updatePost.open($event)"
-				(delete)="deletePost.open($event)" (bookmarkToggled)="fetchBookmarkedPosts()"></app-blog-card>
+			<app-blog-card [post]="post" [bookmarkedPostIds]="bookmarkedPostIds" [showBookmark]="true"
+				(bookmarkToggled)="fetchBookmarkedPosts()"></app-blog-card>
 			}
 		</div>
 		}
