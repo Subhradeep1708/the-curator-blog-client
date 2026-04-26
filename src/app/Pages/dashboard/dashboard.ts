@@ -79,7 +79,7 @@ export class Dashboard {
 				debounceTime(100),
 				distinctUntilChanged(),
 				map((value) => value ?? ''),
-				filter((value) => value.length === 0 || value.length >= 2),
+				// filter((value) => value.length === 0 || value.length >= 2),
 				tap(() => {
 					this.pageNumber = 1;
 					this.first = 0;

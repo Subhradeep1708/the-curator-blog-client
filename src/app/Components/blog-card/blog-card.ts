@@ -76,7 +76,10 @@ export class BlogCard implements OnInit, OnChanges {
 
 	formatContent(content: string): string {
 		if (!content) return '';
-		return content.replace(/<[^>]*>/g, '');
+		return content
+			.replace(/<[^>]*>/g, '')
+			.replace(/\s+/g, ' ')
+			.trim();
 	}
 
 	toggleBookmark() {
