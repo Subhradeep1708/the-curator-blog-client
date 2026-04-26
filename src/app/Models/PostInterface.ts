@@ -18,6 +18,13 @@ export interface Post {
 	userName: string;
 	createdAt: string;
 }
+export interface User {
+	createdAt: string;
+	email: string;
+	firstname: string;
+	id: string;
+	lastname: string;
+}
 
 export interface PaginatedPayload<T> {
 	totalCount: number;

@@ -7,6 +7,7 @@ import { ApiResponse, PaginatedPayload, Post } from '../Models/PostInterface';
 })
 export class PostService {
 	private apiUrl = 'http://localhost:5085/api/Post';
+	private bookmarkApiUrl = 'http://localhost:5085/api/Bookmark';
 	constructor(private http: HttpClient) {}
 
 	getPosts(pageNumber: number, pageSize: number, category: string, searchParams: string) {
@@ -45,7 +46,7 @@ export class PostService {
 
 	toggleBookmark(postId: string) {
 		return this.http.post<ApiResponse<boolean>>(
-			'http://localhost:5085/api/Bookmark/toggle',
+			`${this.bookmarkApiUrl}/toggle`,
 			JSON.stringify(postId),
 			{
 				headers: { 'Content-Type': 'application/json' },
@@ -54,8 +55,6 @@ export class PostService {
 	}
 
 	getBookmarkedPosts() {
-		return this.http.get<ApiResponse<string[]>>(
-			'http://localhost:5085/api/Bookmark/bookmarked-posts',
-		);
+		return this.http.get<ApiResponse<string[]>>(`${this.bookmarkApiUrl}/bookmarked-posts`);
 	}
 }

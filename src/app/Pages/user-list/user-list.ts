@@ -1,50 +1,97 @@
 import { ChangeDetectorRef, Component, inject, OnChanges, OnInit } from '@angular/core';
 import { UserService } from '../../Services/user.service';
 import { CommonModule } from '@angular/common';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { debounceTime, distinctUntilChanged, switchMap, tap } from 'rxjs';
+import { User } from '../../Models/PostInterface';
 
 @Component({
 	selector: 'app-user-list',
-	imports: [CommonModule],
+	imports: [CommonModule, ReactiveFormsModule],
 	templateUrl: './user-list.html',
 	styleUrl: './user-list.css',
 })
 export class UserList implements OnInit {
-	// users = [
-	//   {
-	//     name: 'Elena Vance',
-	//     role: 'Lead Archivist',
-	//     image:
-	//       'https://lh3.googleusercontent.com/aida-public/AB6AXuDc8r7uYUWLi8TYcrStF2LMV0aZVZkCEWgviw0gEesjtm-9D3_-bV2MkMGW7RRuNwT7IDKfmX2Ui2p--oSg9kXR9VOC_YpaaOCMVownvqFLvcVXPnetaY4rLtuJNeZyjxWkz9Sx-iU4EjNsMeI-mu_lU7zeI5J6sw74uJA_yEN8ZifaMpVy-ZLT-qIQEGQmpxnpsI4y0dK0-Pmzf_WaOU5kArqIAzTHuzPamVcVwuaIKuk45mj5RM1mPvHIXGT5RU_hJxZoyhWa_7w',
-	//     description: 'Specializing in early 20th-century digital ephemera.',
-	//   },
-	//   {
-	//     name: 'Julian Thorne',
-	//     role: 'Visual Essayist',
-	//     image:
-	//       'https://lh3.googleusercontent.com/aida-public/AB6AXuD-9DQOp5EfELnR8uuOmTnsLpycjc6zw6_kLRj8KA3VyUlilRqhj63z5tJS1eM1La6yFvD7E1BdHC3ufeW4kbisB0gxTwT0MUepEfYVTDW8WSKSGDJK-IVzVTpUMhCRUWbge86JcMHsUjHC3eRYMeSgMCjoFxKLHH0eOKHHZ1QGJSY7vQ5_ZM-lGbUivRWswg_odPyP77tycz3K_aY2w0e8G3Pi7-CVZ5NVV1gKmXStngbHqL5aQTXbpfiSTIoJ0cdt7V9ahNYmLIY',
-	//     description: 'Exploring cinematic light and architecture.',
-	//   },
-	// ];
+	users: User[] = [];
 
-	users: any[] = [];
+	searchTerm = new FormControl('');
+
 	constructor(
 		private userService: UserService,
 		private cdr: ChangeDetectorRef,
 	) {}
 	ngOnInit() {
 		this.fetchAllUsers();
+
+		// Debounced search with minimum 2 characters or empty to reset
+		this.searchTerm.valueChanges
+			.pipe(
+				debounceTime(300),
+				distinctUntilChanged(),
+				tap((search) => {
+					console.log('Search term:', search);
+				}),
+				switchMap((search) => this.userService.getAllUsers(search || '')),
+			)
+			.subscribe({
+				next: (res) => {
+					console.log('Search results:', res);
+					this.users = [...res.payload];
+					this.cdr.detectChanges();
+				},
+				error: (err) => {
+					console.error('Search error:', err);
+				},
+			});
 	}
+
+	// ngOnInit() {
+	// 		this.initializeCategories();
+	// 		this.fetchBookmarkedPosts();
+	// 		this.fetchPosts();
+	// 		this.searchTerm.valueChanges
+	// 			.pipe(
+	// 				debounceTime(100),
+	// 				distinctUntilChanged(),
+	// 				map((value) => value ?? ''),
+	// 				filter((value) => value.length === 0 || value.length >= 2),
+	// 				tap(() => {
+	// 					this.pageNumber = 1;
+	// 					this.first = 0;
+	// 					this.loading = true;
+	// 				}),
+
+	// 				switchMap((search) =>
+	// 					this.postService.getPosts(
+	// 						this.pageNumber,
+	// 						this.pageSize,
+	// 						this.selectedCategory,
+	// 						search,
+	// 					),
+	// 				),
+	// 			)
+	// 			.subscribe({
+	// 				next: (res) => {
+	// 					this.posts = [...res.payload.data];
+	// 					this.totalCount = res.payload.totalCount;
+	// 					this.loading = false;
+	// 				},
+	// 				error: (err) => {
+	// 					console.error(err);
+	// 					this.loading = false;
+	// 				},
+	// 			});
+	// 	}
 
 	fetchAllUsers() {
 		this.userService.getAllUsers().subscribe({
 			next: (res: any) => {
-				console.log('FULL RESPONSE:', res);
-				this.users = res.payload;
-				console.log('Users:', this.users);
+				console.log('Initial users response:', res);
+				this.users = [...(res.payload || [])];
 				this.cdr.detectChanges();
 			},
 			error: (err) => {
-				console.error(err);
+				console.error('Failed to fetch users:', err);
 			},
 		});
 	}

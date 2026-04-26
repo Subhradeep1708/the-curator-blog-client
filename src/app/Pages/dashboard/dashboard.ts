@@ -76,7 +76,7 @@ export class Dashboard {
 		this.fetchPosts();
 		this.searchTerm.valueChanges
 			.pipe(
-				debounceTime(500),
+				debounceTime(100),
 				distinctUntilChanged(),
 				map((value) => value ?? ''),
 				filter((value) => value.length === 0 || value.length >= 2),
@@ -129,11 +129,11 @@ export class Dashboard {
 	fetchBookmarkedPosts() {
 		this.postService.getBookmarkedPosts().subscribe({
 			next: (res) => {
-				console.log('Bookmarked posts response:', res);
-				console.log('Bookmarked IDs:', res.payload);
+				// console.log('Bookmarked posts response:', res);
+				// console.log('Bookmarked IDs:', res.payload);
 				// Create a new array reference to trigger change detection
 				this.bookmarkedPostIds = [...(res.payload || [])];
-				console.log('Updated bookmarkedPostIds array:', this.bookmarkedPostIds);
+				// console.log('Updated bookmarkedPostIds array:', this.bookmarkedPostIds);
 			},
 			error: (err) => {
 				console.error('Failed to fetch bookmarked posts:', err);

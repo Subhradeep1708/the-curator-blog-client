@@ -2,70 +2,58 @@
 	<!-- Header & Search -->
 	<header class="mb-20 text-center">
 		<h1 class="text-6xl md:text-7xl font-[Newsreader] font-bold tracking-tight mb-8">
-			Directory
+			User Directory
 		</h1>
 
 		<div class="max-w-xl mx-auto relative">
 			<!-- <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
                 <span class="material-symbols-outlined text-outline">search</span>
             </div> -->
-
-			<input
-				type="text"
-				placeholder="Search the user directory..."
+			<!-- <input pInputText id="over_label" autocomplete="off" [formControl]="searchTerm" /> -->
+			<input type="text" placeholder="Search the user directory..."
 				class="w-full pl-12 pr-4 py-4 bg-surface-container-lowest border border-outline-variant/15 rounded-xl focus:ring-0 focus:border-primary transition-all font-body text-on-surface placeholder:text-on-surface-variant/50"
-			/>
+				[formControl]="searchTerm" />
 		</div>
 	</header>
 
 	<!-- Filter Chips -->
-	<div class="flex flex-wrap justify-center text-black gap-3 mb-16">
-		<button
-			class="px-6 py-2 bg-[#5F5E5E] text-white rounded-full text-sm uppercase cursor-pointer"
-		>
+	<!-- <div class="flex flex-wrap justify-center text-black gap-3 mb-16">
+		<button class="px-6 py-2 bg-[#5F5E5E] text-white rounded-full text-sm uppercase cursor-pointer">
 			All Members
 		</button>
-		<button
-			class="px-6 py-2 bg-[#D1D5DA] hover:bg-[#D1D5DA]/70 rounded-full text-sm uppercase cursor-pointer"
-		>
+		<button class="px-6 py-2 bg-[#D1D5DA] hover:bg-[#D1D5DA]/70 rounded-full text-sm uppercase cursor-pointer">
 			Archivists
 		</button>
-		<button
-			class="px-6 py-2 bg-[#D1D5DA] hover:bg-[#D1D5DA]/70 rounded-full text-sm uppercase cursor-pointer"
-		>
+		<button class="px-6 py-2 bg-[#D1D5DA] hover:bg-[#D1D5DA]/70 rounded-full text-sm uppercase cursor-pointer">
 			Essayists
 		</button>
-		<button
-			class="px-6 py-2 bg-[#D1D5DA] hover:bg-[#D1D5DA]/70 rounded-full text-sm uppercase cursor-pointer"
-		>
+		<button class="px-6 py-2 bg-[#D1D5DA] hover:bg-[#D1D5DA]/70 rounded-full text-sm uppercase cursor-pointer">
 			Curators
 		</button>
-	</div>
+	</div> -->
 
 	<!-- Grid -->
 	<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-12 gap-y-20">
 		@for (user of users; track $index) {
-			<div class="flex flex-col items-center text-center group cursor-pointer">
-				<div
-					class="w-30 h-30 mb-6 rounded-full bg-[#E8E8E8] flex hover:bg-gray-200/60 items-center justify-center"
-				>
-					<span class="text-3xl font-semibold text-[#5F5E5E]">
-						{{ user.firstname?.[0] }}{{ user.lastname?.[0] }}
-					</span>
-				</div>
-
-				<h3 class="text-2xl font-newsreader font-semibold mb-2">
-					{{ user.firstname }}
-				</h3>
-
-				<span class="text-xs uppercase tracking-widest text-tertiary text-[#985941]">
-					{{ user.lastname }}
+		<div class="flex flex-col items-center text-center group cursor-pointer">
+			<div class="w-30 h-30 mb-6 rounded-full bg-[#E8E8E8] flex hover:bg-gray-200/60 items-center justify-center">
+				<span class="text-3xl font-semibold text-[#5F5E5E]">
+					{{ user.firstname?.[0] }}{{ user.lastname?.[0] }}
 				</span>
-
-				<p class="text-sm max-w-50 text-[#5D5F60]">
-					{{ user.email }}
-				</p>
 			</div>
+
+			<h3 class="text-2xl font-newsreader font-semibold mb-2">
+				{{ user.firstname }}
+			</h3>
+
+			<span class="text-xs uppercase tracking-widest text-tertiary text-[#985941]">
+				{{ user.lastname }}
+			</span>
+
+			<p class="text-sm max-w-50 text-[#5D5F60]">
+				{{ user.email }}
+			</p>
+		</div>
 		}
 	</div>
 </main>
