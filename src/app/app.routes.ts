@@ -8,11 +8,14 @@ import { AuthLayout } from './Layouts/auth-layout/auth-layout';
 import { UserPosts } from './Pages/user-posts/user-posts';
 import { PostDetailPage } from './Pages/post-detail-page/post-detail-page';
 import { BookmarkedPosts } from './Pages/bookmarked-posts/bookmarked-posts';
+import { AuthGuard } from './Guards/auth.guard';
+import { NoAuthGuard } from './Guards/no-auth.guard';
 
 export const routes: Routes = [
 	{
 		path: '',
 		component: AuthLayout,
+		canActivate: [NoAuthGuard],
 		children: [
 			{ path: '', component: Login },
 			{ path: 'signup', component: SignUp },
@@ -21,6 +24,7 @@ export const routes: Routes = [
 	{
 		path: '',
 		component: MainLayout,
+		canActivate: [AuthGuard],
 		children: [
 			{ path: 'dashboard', component: Dashboard },
 			{ path: 'users', component: UserList },
